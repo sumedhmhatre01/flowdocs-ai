@@ -11,7 +11,11 @@ def register_security_headers(app: Flask) -> None:
 
         response.headers["X-Frame-Options"] = "DENY"
 
-        response.headers["Referrer-Policy"] = "no-referrer"
+        # Allow same-origin referrer information for
+        # Flask-WTF HTTPS CSRF validation.
+        # Prevent referrer sharing with external websites.
+
+        response.headers["Referrer-Policy"] = "same-origin"
 
         response.headers["Permissions-Policy"] = (
             "camera=(), microphone=(), geolocation=(), payment=()"
