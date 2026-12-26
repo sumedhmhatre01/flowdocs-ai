@@ -131,6 +131,33 @@ class WorkspaceService:
     # Initialize Application Workspace Root
     # ======================================
 
+    @staticmethod
+    def _secure_initial_directory(path: Path) -> None:
+        """Normalize owner-controlled directories only during initialization."""
+        if os.name != "posix":
+            return
+        before = path.lstat()
+        if not stat.S_ISDIR(before.st_mode) or before.st_uid != os.geteuid():
+            raise WorkspaceError("Unsafe workspace directory or ownership.")
+        mode = stat.S_IMODE(before.st_mode)
+        if mode == 0o700:
+            return
+        logger.warning("Workspace initialization: observed mode %04o.", mode)
+        fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            current = os.fstat(fd)
+            if not os.path.samestat(before, current) or current.st_uid != os.geteuid():
+                raise WorkspaceError("Workspace directory changed during setup.")
+            if current.st_mode & 0o022 and os.listdir(fd):
+                raise WorkspaceError("Refusing to reuse a nonempty shared writable directory.")
+            os.fchmod(fd, 0o700)
+            after = os.fstat(fd)
+            if (stat.S_IMODE(after.st_mode) != 0o700
+                    or not os.path.samestat(after, path.lstat())):
+                raise WorkspaceError("Unable to enforce private workspace permissions.")
+        finally:
+            os.close(fd)
+
     def _initialize_workspace_root(self) -> Path:
         """Initialize the dedicated temporary directory."""
 
@@ -152,6 +179,7 @@ class WorkspaceService:
 
                 logger.debug("Existing application workspace " "root detected.")
 
+            self._secure_initial_directory(application_root)
             self._validate_application_root(application_root)
 
             logger.info("Application workspace root " "validated successfully.")
@@ -692,6 +720,7 @@ class WorkspaceService:
                 )
             )
 
+            self._secure_initial_directory(root_path)
             self._validate_root_path(root_path)
 
             uploads_path = root_path / "uploads"
