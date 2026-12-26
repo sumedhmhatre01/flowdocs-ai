@@ -1,0 +1,459 @@
+{% extends "base.html" %} {% block title %} About — FlowDocs AI {% endblock %}
+{% block styles %}
+
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/about.css') }}"
+/>
+
+{% endblock %} {% block content %}
+
+<!-- ======================================
+     About Hero Section
+======================================= -->
+
+<section class="about-hero">
+  <div class="container">
+    <div class="about-hero-content" data-reveal>
+      <div class="about-hero-icon">
+        <i data-lucide="layers"></i>
+      </div>
+
+      <h1>
+        About
+        <span class="gradient-text"> {{ app_name }} </span>
+      </h1>
+
+      <p>
+        Simplifying SAP CPI technical documentation through intelligent
+        automation and structured integration analysis.
+      </p>
+
+      <div class="about-version">
+        <i data-lucide="git-branch"></i>
+
+        Version {{ app_version }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================
+     Our Purpose
+======================================= -->
+
+<section class="about-section">
+  <div class="container">
+    <div class="about-introduction" data-reveal>
+      <div class="about-icon about-icon-blue">
+        <i data-lucide="target"></i>
+      </div>
+
+      <h2>
+        Our
+        <span class="gradient-text"> Purpose </span>
+      </h2>
+
+      <p>
+        FlowDocs AI is designed to simplify the process of creating technical
+        documentation for SAP Cloud Integration (CPI) integration flows.
+      </p>
+
+      <p>
+        By combining integration artifact analysis with artificial intelligence,
+        FlowDocs AI aims to help integration developers, consultants and
+        technical teams understand, document and maintain their integration
+        solutions more efficiently.
+      </p>
+    </div>
+
+    <!-- Problem and Solution -->
+
+    <div class="about-comparison">
+      <article class="comparison-card problem-card" data-reveal>
+        <div class="about-icon about-icon-orange">
+          <i data-lucide="circle-alert"></i>
+        </div>
+
+        <h3>The Problem</h3>
+
+        <p>
+          Creating technical documentation manually can be time-consuming,
+          repetitive and difficult to maintain.
+        </p>
+
+        <ul>
+          <li>
+            <i data-lucide="clock"></i>
+            Time-consuming manual analysis
+          </li>
+
+          <li>
+            <i data-lucide="file-warning"></i>
+            Inconsistent documentation
+          </li>
+
+          <li>
+            <i data-lucide="workflow"></i>
+            Complex integration workflows
+          </li>
+
+          <li>
+            <i data-lucide="refresh-cw"></i>
+            Difficulty maintaining updates
+          </li>
+        </ul>
+      </article>
+
+      <article class="comparison-card solution-card" data-reveal>
+        <div class="about-icon about-icon-green">
+          <i data-lucide="lightbulb"></i>
+        </div>
+
+        <h3>Our Solution</h3>
+
+        <p>
+          FlowDocs AI aims to simplify documentation through structured analysis
+          and AI-assisted generation.
+        </p>
+
+        <ul>
+          <li>
+            <i data-lucide="circle-check"></i>
+            Automated artifact analysis
+          </li>
+
+          <li>
+            <i data-lucide="circle-check"></i>
+            Structured technical documentation
+          </li>
+
+          <li>
+            <i data-lucide="circle-check"></i>
+            Integration flow visualization
+          </li>
+
+          <li>
+            <i data-lucide="circle-check"></i>
+            Customizable documentation exports
+          </li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================
+     Core Capabilities
+======================================= -->
+
+<section class="about-section about-background">
+  <div class="container">
+    <div class="about-section-heading" data-reveal>
+      <span class="badge badge-violet">
+        <i data-lucide="sparkles"></i>
+
+        Capabilities
+      </span>
+
+      <h2>
+        What FlowDocs AI
+
+        <span class="gradient-text"> Is Designed For </span>
+      </h2>
+
+      <p>
+        Bringing integration analysis and technical documentation together in a
+        single workflow.
+      </p>
+    </div>
+
+    <div class="about-capabilities">
+      <article class="capability-card" data-reveal>
+        <div class="about-icon about-icon-blue">
+          <i data-lucide="scan-search"></i>
+        </div>
+
+        <h3>Integration Analysis</h3>
+
+        <p>
+          Extract technical information from exported SAP CPI integration flows,
+          including adapters, mappings and processing components.
+        </p>
+      </article>
+
+      <article class="capability-card" data-reveal>
+        <div class="about-icon about-icon-violet">
+          <i data-lucide="sparkles"></i>
+        </div>
+
+        <h3>AI-Powered Generation</h3>
+
+        <p>
+          Generate structured technical explanations using Google Gemini and
+          sanitized integration information.
+        </p>
+      </article>
+
+      <article class="capability-card" data-reveal>
+        <div class="about-icon about-icon-orange">
+          <i data-lucide="network"></i>
+        </div>
+
+        <h3>Architecture Diagrams</h3>
+
+        <p>
+          Visualize integration components, processing sequences and
+          relationships through technical diagrams.
+        </p>
+      </article>
+
+      <article class="capability-card" data-reveal>
+        <div class="about-icon about-icon-green">
+          <i data-lucide="sliders-horizontal"></i>
+        </div>
+
+        <h3>Customization</h3>
+
+        <p>
+          Select documentation sections, customize preferences and refine
+          generated technical content.
+        </p>
+      </article>
+
+      <article class="capability-card" data-reveal>
+        <div class="about-icon about-icon-pink">
+          <i data-lucide="file-search"></i>
+        </div>
+
+        <h3>Preview & Review</h3>
+
+        <p>
+          Review generated documentation and verify technical information before
+          downloading the final document.
+        </p>
+      </article>
+
+      <article class="capability-card" data-reveal>
+        <div class="about-icon about-icon-cyan">
+          <i data-lucide="files"></i>
+        </div>
+
+        <h3>Multiple Export Formats</h3>
+
+        <p>
+          Export documentation in PDF, DOCX and Markdown formats, with an option
+          to download all formats together.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================
+     Technology Stack
+======================================= -->
+
+<section class="about-section">
+  <div class="container">
+    <div class="about-section-heading" data-reveal>
+      <span class="badge badge-primary">
+        <i data-lucide="code-2"></i>
+
+        Technology
+      </span>
+
+      <h2>
+        Technology
+
+        <span class="gradient-text"> Stack </span>
+      </h2>
+
+      <p>The technologies selected to build FlowDocs AI.</p>
+    </div>
+
+    <div class="technology-grid">
+      <div class="technology-card" data-reveal>
+        <i data-lucide="braces"></i>
+
+        <h3>Python</h3>
+
+        <p>Backend Development</p>
+      </div>
+
+      <div class="technology-card" data-reveal>
+        <i data-lucide="server"></i>
+
+        <h3>Flask</h3>
+
+        <p>Web Framework</p>
+      </div>
+
+      <div class="technology-card" data-reveal>
+        <i data-lucide="sparkles"></i>
+
+        <h3>Google Gemini</h3>
+
+        <p>AI Generation</p>
+      </div>
+
+      <div class="technology-card" data-reveal>
+        <i data-lucide="panels-top-left"></i>
+
+        <h3>HTML5 & CSS3</h3>
+
+        <p>User Interface</p>
+      </div>
+
+      <div class="technology-card" data-reveal>
+        <i data-lucide="file-code-2"></i>
+
+        <h3>JavaScript</h3>
+
+        <p>Interactive Features</p>
+      </div>
+
+      <div class="technology-card" data-reveal>
+        <i data-lucide="activity"></i>
+
+        <h3>GSAP</h3>
+
+        <p>Animations</p>
+      </div>
+
+      <div class="technology-card" data-reveal>
+        <i data-lucide="file-text"></i>
+
+        <h3>ReportLab</h3>
+
+        <p>PDF Generation</p>
+      </div>
+
+      <div class="technology-card" data-reveal>
+        <i data-lucide="book-open"></i>
+
+        <h3>Python-docx</h3>
+
+        <p>Word Generation</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================
+     Security and Privacy
+======================================= -->
+
+<section class="about-section about-security-section">
+  <div class="container">
+    <div class="about-security" data-reveal>
+      <div class="about-security-icon">
+        <i data-lucide="shield-check"></i>
+      </div>
+
+      <h2>Security & Privacy</h2>
+
+      <p>
+        FlowDocs AI is designed around responsible data handling, temporary
+        processing and controlled AI interactions.
+      </p>
+
+      <div class="security-principles">
+        <div class="security-principle">
+          <i data-lucide="database"></i>
+
+          <h3>Temporary Processing</h3>
+
+          <p>
+            A configured session expiry of {{ session_expiry }} minutes, with no
+            permanent application storage planned.
+          </p>
+        </div>
+
+        <div class="security-principle">
+          <i data-lucide="lock-keyhole"></i>
+
+          <h3>Sensitive Data Protection</h3>
+
+          <p>
+            Designed to mask sensitive configuration values before external AI
+            processing.
+          </p>
+        </div>
+
+        <div class="security-principle">
+          <i data-lucide="user-check"></i>
+
+          <h3>User Consent</h3>
+
+          <p>
+            Planned explicit authorization before sending sanitized information
+            to an external AI service.
+          </p>
+        </div>
+      </div>
+
+      <!-- Privacy Policy Button -->
+
+      <div class="about-privacy-action">
+        <a href="{{ url_for('main.privacy') }}" class="about-privacy-btn">
+          <i data-lucide="shield-check"></i>
+
+          View Privacy Policy
+
+          <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================
+     Explore Documentation
+======================================= -->
+
+<section class="about-section">
+  <div class="container">
+    <div class="about-cta" data-reveal>
+      <div class="about-icon about-icon-violet">
+        <i data-lucide="book-open"></i>
+      </div>
+
+      <h2>
+        Explore
+
+        <span class="gradient-text"> FlowDocs AI </span>
+      </h2>
+
+      <p>
+        Learn more about integration analysis, documentation generation and
+        export options.
+      </p>
+
+      <a
+        href="{{ url_for('main.guide') }}"
+        class="btn btn-primary btn-lg arrow-hover"
+      >
+        Explore User Guide
+
+        <i data-lucide="arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================
+     Disclaimer
+======================================= -->
+
+<section class="about-disclaimer">
+  <div class="container">
+    <p>
+      FlowDocs AI is an independent application and is not affiliated with,
+      endorsed by, or sponsored by SAP SE. SAP and related product names are
+      trademarks of their respective owners.
+    </p>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,128 @@
+# ==========================================
+# FlowDocs AI - Render Blueprint
+# ==========================================
+
+services:
+  - type: web
+
+    name: flowdocs-ai
+
+    runtime: python
+
+    plan: free
+
+    # ======================================
+    # Build and Startup Configuration
+    # ======================================
+
+    buildCommand: pip install -r requirements.txt
+
+    startCommand: gunicorn --config gunicorn.conf.py run:app
+
+    healthCheckPath: /health
+
+    # ======================================
+    # Environment Variables
+    # ======================================
+
+    envVars:
+
+      # Application Information
+
+      - key: APP_NAME
+        value: "FlowDocs AI"
+
+      - key: APP_VERSION
+        value: "1.0.0"
+
+      - key: APP_ENV
+        value: "production"
+
+      - key: FLASK_DEBUG
+        value: "False"
+
+      # Application Security
+
+      - key: SECRET_KEY
+        sync: false
+
+      - key: SESSION_COOKIE_SECURE
+        value: "True"
+
+      - key: SESSION_COOKIE_HTTPONLY
+        value: "True"
+
+      - key: SESSION_COOKIE_SAMESITE
+        value: "Lax"
+
+      - key: WTF_CSRF_ENABLED
+        value: "True"
+
+      # Temporary Workspace Management
+
+      - key: TEMP_SESSION_EXPIRY_MINUTES
+        value: "30"
+
+      - key: WORKSPACE_CLEANUP_ENABLED
+        value: "True"
+
+      - key: WORKSPACE_CLEANUP_INTERVAL_SECONDS
+        value: "60"
+
+      # ZIP Upload Security
+
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "10"
+
+      - key: MAX_EXTRACTED_SIZE_MB
+        value: "50"
+
+      - key: MAX_ARCHIVE_ENTRIES
+        value: "500"
+
+      - key: MAX_COMPRESSION_RATIO
+        value: "100"
+
+      - key: MAX_SINGLE_FILE_SIZE_MB
+        value: "10"
+
+      # Google Gemini AI
+
+      - key: GEMINI_ENABLED
+        value: "True"
+
+      - key: GEMINI_API_KEY
+        sync: false
+
+      - key: GEMINI_MODEL
+        value: "gemini-3.1-flash-lite"
+
+      # AI Usage Controls
+
+      - key: GEMINI_TIMEOUT_SECONDS
+        value: "90"
+
+      - key: GEMINI_MAX_RETRIES
+        value: "2"
+
+      - key: GEMINI_REQUESTS_PER_HOUR
+        value: "5"
+
+      - key: GEMINI_MAX_INPUT_TOKENS
+        value: "30000"
+
+      - key: GEMINI_MAX_OUTPUT_TOKENS
+        value: "8192"
+
+      # Rate Limiting
+
+      - key: RATE_LIMIT_ENABLED
+        value: "True"
+
+      - key: UPLOAD_REQUESTS_PER_HOUR
+        value: "20"
+
+      # Logging
+
+      - key: LOG_LEVEL
+        value: "INFO"

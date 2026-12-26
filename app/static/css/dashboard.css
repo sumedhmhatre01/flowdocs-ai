@@ -1,0 +1,1518 @@
+/* ==========================================
+   FlowDocs AI - Integration Dashboard
+   ========================================== */
+
+.dashboard-section {
+  --dashboard-border: #e2e8f0;
+  --dashboard-surface: #ffffff;
+  --dashboard-background: #f8fafc;
+  --dashboard-text: #0f172a;
+  --dashboard-muted: #64748b;
+  --dashboard-primary: #2563eb;
+  --dashboard-violet: #7c3aed;
+
+  min-height: 80vh;
+  padding: 120px 0 80px;
+  background: var(--dashboard-background);
+  color: var(--dashboard-text);
+}
+
+.dashboard-section [hidden] {
+  display: none !important;
+}
+
+.dashboard-container {
+  width: 100%;
+  max-width: 1440px;
+}
+
+/* ==========================================
+   1. Dashboard Header
+   ========================================== */
+
+.dashboard-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.dashboard-header-content {
+  min-width: 0;
+}
+
+.dashboard-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: var(--dashboard-muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.dashboard-back-link svg {
+  width: 17px;
+  height: 17px;
+}
+
+.dashboard-back-link:hover {
+  color: var(--dashboard-primary);
+}
+
+.dashboard-header h1 {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 750;
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+}
+
+.dashboard-header-content > p {
+  max-width: 650px;
+  margin: 0;
+  color: var(--dashboard-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.dashboard-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.dashboard-header-actions .btn {
+  white-space: nowrap;
+}
+
+/* ==========================================
+   2. Loading, Empty and Error States
+   ========================================== */
+
+.dashboard-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 380px;
+  padding: 48px 24px;
+  background: var(--dashboard-surface);
+  border: 1px solid var(--dashboard-border);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.dashboard-state h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.dashboard-state p {
+  max-width: 460px;
+  margin: 0;
+  color: var(--dashboard-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.dashboard-state .btn {
+  margin-top: 8px;
+}
+
+.dashboard-state-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 8px;
+  border-radius: 24px;
+  background: #eff6ff;
+  color: var(--dashboard-primary);
+}
+
+.dashboard-state-icon svg {
+  width: 36px;
+  height: 36px;
+}
+
+.dashboard-error .dashboard-state-icon {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+/* ==========================================
+   3. Section Headings
+   ========================================== */
+
+.dashboard-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dashboard-section-heading h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.4px;
+}
+
+/* ==========================================
+   4. Overview Statistics
+   ========================================== */
+
+.dashboard-overview {
+  margin-bottom: 32px;
+}
+
+.dashboard-statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+}
+
+.dashboard-stat-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 5px;
+  min-width: 0;
+  min-height: 110px;
+  padding: 22px 18px;
+  overflow: hidden;
+  background: var(--dashboard-surface);
+  border: 1px solid var(--dashboard-border);
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.dashboard-stat-card:hover {
+  transform: translateY(-3px);
+  border-color: #bfdbfe;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.06);
+}
+
+.dashboard-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+}
+
+.dashboard-stat-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.dashboard-stat-card dt {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  color: var(--dashboard-muted);
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-stat-card dd {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-blue {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.stat-violet {
+  background: #f5f3ff;
+  color: #7c3aed;
+}
+
+.stat-green {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.stat-orange {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.stat-cyan {
+  background: #ecfeff;
+  color: #0e7490;
+}
+
+/* ==========================================
+   5. Dashboard Workspace
+   ========================================== */
+
+.dashboard-workspace {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.dashboard-sidebar,
+.dashboard-detail {
+  min-width: 0;
+  background: var(--dashboard-surface);
+  border: 1px solid var(--dashboard-border);
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.035);
+}
+
+/* ==========================================
+   6. Integration Sidebar
+   ========================================== */
+
+.dashboard-sidebar {
+  position: sticky;
+  top: 100px;
+  padding: 20px 16px;
+}
+
+.dashboard-sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.dashboard-sidebar-header > svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--dashboard-primary);
+}
+
+.dashboard-sidebar-header h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.dashboard-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  min-height: 26px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: var(--dashboard-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ==========================================
+   7. Dashboard Search
+   ========================================== */
+
+.dashboard-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.dashboard-search > svg {
+  position: absolute;
+  left: 12px;
+  width: 17px;
+  height: 17px;
+  color: var(--dashboard-muted);
+  pointer-events: none;
+}
+
+.dashboard-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 12px 10px 38px;
+  background: #f8fafc;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 10px;
+  color: var(--dashboard-text);
+  font: inherit;
+  font-size: 13px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dashboard-search input::placeholder {
+  color: #64748b;
+}
+
+.dashboard-search input:focus {
+  outline: none;
+  border-color: var(--dashboard-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* ==========================================
+   8. Integration Flow List
+   ========================================== */
+
+.dashboard-flow-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 520px;
+  margin-top: 18px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.dashboard-flow-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 13px 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--dashboard-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.dashboard-flow-item:hover {
+  background: #f8fafc;
+  border-color: var(--dashboard-border);
+}
+
+.dashboard-flow-item.is-active {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.dashboard-flow-item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.dashboard-flow-item.is-active .dashboard-flow-item-icon {
+  background: #dbeafe;
+  color: var(--dashboard-primary);
+}
+
+.dashboard-flow-item-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.dashboard-flow-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-flow-item-name {
+  display: block;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-flow-item-meta {
+  display: block;
+  margin-top: 4px;
+  color: var(--dashboard-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-filter-empty {
+  margin: 20px 0;
+  color: var(--dashboard-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ==========================================
+   9. Selected Integration Header
+   ========================================== */
+
+.dashboard-detail {
+  overflow: hidden;
+}
+
+.dashboard-flow-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 28px;
+}
+
+.dashboard-flow-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+  color: var(--dashboard-violet);
+}
+
+.dashboard-flow-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.dashboard-flow-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-flow-heading h2 {
+  margin: 0 0 8px;
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 650;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-flow-metadata {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: var(--dashboard-muted);
+  font-size: 12px;
+}
+
+.dashboard-flow-metadata span {
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   10. Dashboard Tabs
+   ========================================== */
+
+.dashboard-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  padding: 0 20px;
+  overflow-x: auto;
+  border-top: 1px solid var(--dashboard-border);
+  border-bottom: 1px solid var(--dashboard-border);
+  scrollbar-width: thin;
+}
+
+.dashboard-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 54px;
+  padding: 14px 13px;
+  background: transparent;
+  border: none;
+  color: var(--dashboard-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.dashboard-tab svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.dashboard-tab:hover {
+  background: #f8fafc;
+  color: var(--dashboard-primary);
+}
+
+.dashboard-tab.is-active,
+.dashboard-tab[aria-selected="true"] {
+  color: var(--dashboard-primary);
+}
+
+.dashboard-tab::after {
+  position: absolute;
+  right: 8px;
+  bottom: 0;
+  left: 8px;
+  height: 3px;
+  background: var(--dashboard-primary);
+  border-radius: 3px 3px 0 0;
+  content: "";
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.dashboard-tab.is-active::after,
+.dashboard-tab[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================
+   11. Dashboard Panels
+   ========================================== */
+
+.dashboard-panel {
+  min-height: 380px;
+  padding: 28px;
+}
+
+.dashboard-panel h3 {
+  margin: 0 0 20px;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.dashboard-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dashboard-panel-heading h3 {
+  margin: 0;
+}
+
+.dashboard-panel-heading .dashboard-search {
+  max-width: 240px;
+}
+
+.dashboard-panel-description {
+  margin: -8px 0 24px;
+  color: var(--dashboard-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.dashboard-panel-section {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--dashboard-border);
+}
+
+/* ==========================================
+   12. Individual Flow Statistics
+   ========================================== */
+
+.dashboard-flow-statistics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.dashboard-flow-stat-card {
+  min-width: 0;
+  padding: 16px;
+  background: #f8fafc;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 12px;
+}
+
+.dashboard-flow-stat-card dt {
+  margin-bottom: 8px;
+  color: var(--dashboard-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-flow-stat-card dd {
+  margin: 0;
+  color: var(--dashboard-text);
+  font-size: 23px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   13. Participants and Processes
+   ========================================== */
+
+.dashboard-participant-list,
+.dashboard-process-list {
+  display: grid;
+  gap: 12px;
+}
+
+.dashboard-info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  background: var(--dashboard-surface);
+  border: 1px solid var(--dashboard-border);
+  border-radius: 12px;
+}
+
+.dashboard-info-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: var(--dashboard-primary);
+}
+
+.dashboard-info-card-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.dashboard-info-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-info-card h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-info-card p {
+  margin: 0;
+  color: var(--dashboard-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   14. Adapter Cards
+   ========================================== */
+
+.dashboard-adapter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dashboard-adapter-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 14px;
+}
+
+.dashboard-adapter-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.dashboard-adapter-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: var(--dashboard-primary);
+}
+
+.dashboard-adapter-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.dashboard-adapter-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-adapter-title h4 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-adapter-details {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.dashboard-adapter-details > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.dashboard-adapter-details > div:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.dashboard-adapter-details dt {
+  flex-shrink: 0;
+  color: var(--dashboard-muted);
+  font-size: 12px;
+}
+
+.dashboard-adapter-details dd {
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   15. Dashboard Badges
+   ========================================== */
+
+.dashboard-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 5px 10px;
+  background: #f1f5f9;
+  border-radius: 7px;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-badge svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.dashboard-badge-primary,
+.dashboard-badge-sender {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.dashboard-badge-receiver,
+.dashboard-badge-violet {
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.dashboard-badge-success {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.dashboard-badge-warning {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.dashboard-badge-danger {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+/* ==========================================
+   16. Dashboard Tables
+   ========================================== */
+
+.dashboard-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 12px;
+  scrollbar-width: thin;
+}
+
+.dashboard-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.dashboard-table thead {
+  background: #f8fafc;
+}
+
+.dashboard-table th {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--dashboard-border);
+  color: #475569;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.dashboard-table td {
+  max-width: 320px;
+  padding: 15px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  color: var(--dashboard-text);
+  line-height: 1.6;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dashboard-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.dashboard-table-primary {
+  font-weight: 600;
+}
+
+.dashboard-table-secondary {
+  color: var(--dashboard-muted) !important;
+}
+
+.dashboard-table-empty {
+  padding: 36px 18px !important;
+  color: var(--dashboard-muted) !important;
+  text-align: center;
+}
+
+/* ==========================================
+   17. Execution Graph
+   ========================================== */
+
+.dashboard-graph-statistics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.dashboard-graph-viewport {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  min-height: 320px;
+  max-height: 600px;
+  padding: 24px;
+  overflow: auto;
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 14px;
+  scrollbar-width: thin;
+}
+
+.dashboard-graph-canvas {
+  display: block;
+  flex-shrink: 0;
+  max-width: none;
+}
+
+.dashboard-graph-node {
+  fill: #ffffff;
+  stroke: #bfdbfe;
+  stroke-width: 1.5px;
+}
+
+.dashboard-graph-node-start {
+  fill: #ecfdf5;
+  stroke: #34d399;
+}
+
+.dashboard-graph-node-end {
+  fill: #fef2f2;
+  stroke: #f87171;
+}
+
+.dashboard-graph-node-gateway {
+  fill: #fffbeb;
+  stroke: #fbbf24;
+}
+
+.dashboard-graph-node-participant {
+  fill: #f5f3ff;
+  stroke: #a78bfa;
+}
+
+.dashboard-graph-node-process {
+  fill: #eff6ff;
+  stroke: #93c5fd;
+}
+
+.dashboard-graph-node-text {
+  fill: #1e293b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dashboard-graph-node-type {
+  fill: #64748b;
+  font-size: 10px;
+}
+
+.dashboard-graph-edge {
+  fill: none;
+  stroke: #94a3b8;
+  stroke-width: 1.5px;
+}
+
+.dashboard-graph-edge-message {
+  stroke: #8b5cf6;
+  stroke-dasharray: 6 4;
+}
+
+.dashboard-graph-edge-conditional {
+  stroke: #d97706;
+  stroke-dasharray: 4 4;
+}
+
+.dashboard-graph-edge-association {
+  stroke: #cbd5e1;
+  stroke-dasharray: 3 5;
+}
+
+/* ==========================================
+   18. Analysis Warnings
+   ========================================== */
+
+.dashboard-warning-list {
+  display: grid;
+  gap: 12px;
+}
+
+.dashboard-warning-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+}
+
+.dashboard-warning-card > svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  color: #b45309;
+}
+
+.dashboard-warning-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard-warning-content h4 {
+  margin: 0 0 6px;
+  color: #92400e;
+  font-size: 14px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-warning-content p {
+  margin: 0;
+  color: #78350f;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-warning-info {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.dashboard-warning-info > svg {
+  color: #2563eb;
+}
+
+.dashboard-warning-info h4,
+.dashboard-warning-info p {
+  color: #1e40af;
+}
+
+.dashboard-warning-error {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.dashboard-warning-error > svg {
+  color: #dc2626;
+}
+
+.dashboard-warning-error h4,
+.dashboard-warning-error p {
+  color: #991b1b;
+}
+
+/* ==========================================
+   19. Empty Content Placeholder
+   ========================================== */
+
+.dashboard-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 150px;
+  padding: 28px 20px;
+  background: #f8fafc;
+  border: 1px dashed var(--dashboard-border);
+  border-radius: 12px;
+  color: var(--dashboard-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.dashboard-placeholder svg {
+  width: 28px;
+  height: 28px;
+  color: #94a3b8;
+}
+
+.dashboard-placeholder p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.dashboard-placeholder-success {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.dashboard-placeholder-success svg {
+  color: #16a34a;
+}
+
+/* ==========================================
+   20. Security Information
+   ========================================== */
+
+.dashboard-security-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 16px 18px;
+  background: #f8fafc;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 12px;
+  color: var(--dashboard-muted);
+}
+
+.dashboard-security-note > svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--dashboard-primary);
+}
+
+.dashboard-security-note p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   21. Refresh Animation
+   ========================================== */
+
+.dashboard-refreshing svg {
+  animation: spin 1s linear infinite;
+}
+
+.dashboard-section button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ==========================================
+   22. Accessibility
+   ========================================== */
+
+.dashboard-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.dashboard-tab:focus-visible,
+.dashboard-flow-item:focus-visible,
+.dashboard-back-link:focus-visible,
+.dashboard-panel:focus-visible {
+  outline: 2px solid var(--dashboard-primary);
+  outline-offset: -2px;
+}
+
+.dashboard-section a,
+.dashboard-section button,
+.dashboard-section input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================
+   23. Large Tablet Responsive
+   ========================================== */
+
+@media (max-width: 1200px) {
+  .dashboard-workspace {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .dashboard-stat-card {
+    padding: 18px 14px;
+    column-gap: 12px;
+  }
+
+  .dashboard-panel {
+    padding: 24px;
+  }
+
+  .dashboard-tabs {
+    padding: 0 12px;
+  }
+
+  .dashboard-tab {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}
+
+/* ==========================================
+   24. Tablet Responsive
+   ========================================== */
+
+@media (max-width: 992px) {
+  .dashboard-section {
+    padding-top: 110px;
+  }
+
+  .dashboard-statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-sidebar {
+    position: static;
+  }
+
+  .dashboard-flow-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 300px;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* ==========================================
+   25. Mobile Responsive
+   ========================================== */
+
+@media (max-width: 768px) {
+  .dashboard-section {
+    padding: 100px 0 50px;
+  }
+
+  .dashboard-header {
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+
+  .dashboard-header-content > p {
+    font-size: 14px;
+  }
+
+  .dashboard-header-actions {
+    width: 100%;
+  }
+
+  .dashboard-header-actions .btn {
+    flex: 1;
+  }
+
+  .dashboard-statistics-grid {
+    gap: 12px;
+  }
+
+  .dashboard-stat-card {
+    min-height: 100px;
+    padding: 16px 12px;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .dashboard-stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+
+  .dashboard-stat-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .dashboard-stat-card dt {
+    font-size: 11px;
+  }
+
+  .dashboard-stat-card dd {
+    font-size: 24px;
+  }
+
+  .dashboard-flow-header {
+    gap: 14px;
+    padding: 20px;
+  }
+
+  .dashboard-flow-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+  }
+
+  .dashboard-flow-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .dashboard-panel {
+    padding: 20px 16px;
+  }
+
+  .dashboard-flow-statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-adapter-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-panel-heading .dashboard-search {
+    max-width: none;
+  }
+
+  .dashboard-graph-viewport {
+    min-height: 260px;
+    max-height: 450px;
+    padding: 16px;
+  }
+
+  .dashboard-table {
+    font-size: 12px;
+  }
+
+  .dashboard-table th,
+  .dashboard-table td {
+    padding: 12px;
+  }
+
+  .dashboard-state {
+    min-height: 320px;
+    padding: 32px 20px;
+  }
+}
+
+/* ==========================================
+   26. Small Mobile Devices
+   ========================================== */
+
+@media (max-width: 480px) {
+  .dashboard-header h1 {
+    font-size: 28px;
+  }
+
+  .dashboard-header-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .dashboard-section-heading h2 {
+    font-size: 19px;
+  }
+
+  .dashboard-statistics-grid {
+    gap: 10px;
+  }
+
+  .dashboard-stat-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .dashboard-stat-icon {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .dashboard-stat-card dt {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .dashboard-stat-card dd {
+    grid-column: 1;
+    grid-row: 3;
+    font-size: 25px;
+  }
+
+  .dashboard-flow-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-flow-heading h2 {
+    font-size: 19px;
+  }
+
+  .dashboard-flow-metadata {
+    font-size: 11px;
+  }
+
+  .dashboard-flow-header {
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .dashboard-flow-stat-card {
+    padding: 12px;
+  }
+
+  .dashboard-adapter-card {
+    padding: 16px;
+  }
+
+  .dashboard-adapter-details > div {
+    flex-wrap: wrap;
+  }
+
+  .dashboard-adapter-details dd {
+    text-align: left;
+  }
+
+  .dashboard-tab {
+    min-height: 48px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   27. Reduced Motion Accessibility
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-section *,
+  .dashboard-section *::before,
+  .dashboard-section *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .dashboard-stat-card:hover {
+    transform: none;
+  }
+}

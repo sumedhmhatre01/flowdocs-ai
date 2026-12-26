@@ -1,0 +1,825 @@
+<!-- ==========================================
+     FlowDocs AI - SAP CPI Upload Section
+     ========================================== -->
+
+<section
+  class="upload-section"
+  id="get-started"
+  aria-labelledby="upload-section-title"
+  data-upload-component
+  data-max-file-size="{{ config['MAX_UPLOAD_SIZE_BYTES'] }}"
+  data-upload-url="{{ url_for('upload.upload_file') }}"
+  data-status-url="{{ url_for('upload.upload_status') }}"
+  data-delete-url="{{ url_for('upload.delete_upload') }}"
+>
+  <!-- ==========================================
+       Background Decoration
+       ========================================== -->
+
+  <div class="upload-background" aria-hidden="true">
+    <div class="upload-grid"></div>
+
+    <div class="background-orb orb-blue upload-orb-left"></div>
+
+    <div class="background-orb orb-violet upload-orb-right"></div>
+  </div>
+
+  <div class="container">
+    <!-- ==========================================
+         Section Header
+         ========================================== -->
+
+    <div class="upload-header" data-reveal>
+      <span class="badge badge-violet upload-badge">
+        <i data-lucide="sparkles" aria-hidden="true"></i>
+
+        Get Started
+      </span>
+
+      <h2 class="upload-section-title" id="upload-section-title">
+        Upload Your
+
+        <span class="gradient-text"> SAP CPI iFlow </span>
+      </h2>
+
+      <p class="upload-section-description">
+        Upload your exported SAP CPI integration package to begin generating
+        structured technical documentation.
+      </p>
+    </div>
+
+    <!-- ==========================================
+         Upload Container
+         ========================================== -->
+
+    <div class="upload-wrapper" data-reveal>
+      <div class="upload-card">
+        <!-- ==========================================
+             Upload Form
+             ========================================== -->
+
+        <form
+          id="iflow-upload-form"
+          class="upload-form"
+          method="post"
+          action="{{ url_for('upload.upload_file') }}"
+          enctype="multipart/form-data"
+          novalidate
+        >
+          <!-- CSRF Protection -->
+
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+          <!-- ==========================================
+               State 1 - Initial Upload Area
+               ========================================== -->
+
+          <div
+            class="upload-zone upload-dropzone"
+            id="upload-dropzone"
+            data-upload-state="idle"
+          >
+            <!-- Upload Illustration -->
+
+            <div class="upload-illustration" aria-hidden="true">
+              <div class="upload-icon-ring"></div>
+
+              <div class="upload-icon-ring-inner"></div>
+
+              <div class="upload-icon upload-main-icon">
+                <i data-lucide="cloud-upload"></i>
+              </div>
+
+              <div class="upload-floating-icon upload-floating-file">
+                <i data-lucide="file-archive"></i>
+              </div>
+
+              <div class="upload-floating-icon upload-floating-check">
+                <i data-lucide="check"></i>
+              </div>
+
+              <div class="upload-decoration upload-decoration-one"></div>
+
+              <div class="upload-decoration upload-decoration-two"></div>
+            </div>
+
+            <!-- Upload Instructions -->
+
+            <div class="upload-instructions">
+              <h3 class="upload-title">Drag &amp; drop your ZIP file here</h3>
+
+              <p class="upload-description">
+                or select a file from your device
+              </p>
+            </div>
+
+            <!-- File Input -->
+
+            <input
+              type="file"
+              id="iflow-file-input"
+              name="file"
+              accept=".zip"
+              aria-label="Select an SAP CPI ZIP file"
+              aria-describedby="upload-file-requirements"
+              hidden
+            />
+
+            <!-- Browse Button -->
+
+            <button
+              type="button"
+              class="btn btn-primary btn-lg upload-browse-btn"
+              id="upload-browse-btn"
+              aria-controls="iflow-file-input"
+            >
+              <i data-lucide="folder-open" aria-hidden="true"></i>
+
+              Browse Files
+            </button>
+
+            <!-- File Requirements -->
+
+            <div class="upload-requirements" id="upload-file-requirements">
+              <span class="upload-format">
+                <i data-lucide="file-archive" aria-hidden="true"></i>
+
+                ZIP files only
+              </span>
+
+              <span
+                class="upload-requirements-divider"
+                aria-hidden="true"
+              ></span>
+
+              <span class="upload-size-limit">
+                Maximum size: {{ config['MAX_UPLOAD_SIZE_MB'] }} MB
+              </span>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               State 2 - Selected File Preview
+               ========================================== -->
+
+          <div
+            class="upload-selected"
+            id="upload-selected"
+            data-upload-state="selected"
+            hidden
+          >
+            <div class="upload-selected-header">
+              <h3>Selected File</h3>
+
+              <span class="badge badge-primary"> Ready to upload </span>
+            </div>
+
+            <!-- Selected File Information -->
+
+            <div class="upload-file-preview">
+              <div class="icon-box icon-blue">
+                <i data-lucide="file-archive" aria-hidden="true"></i>
+              </div>
+
+              <div class="upload-file-details">
+                <p class="upload-file-name" id="selected-file-name"></p>
+
+                <div class="upload-file-metadata">
+                  <span id="selected-file-size"></span>
+
+                  <span
+                    class="upload-metadata-divider"
+                    aria-hidden="true"
+                  ></span>
+
+                  <span>ZIP Archive</span>
+                </div>
+              </div>
+
+              <!-- Remove Selected File -->
+
+              <button
+                type="button"
+                class="upload-icon-button"
+                id="remove-selected-file"
+                aria-label="Remove selected file"
+                title="Remove selected file"
+              >
+                <i data-lucide="x" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <!-- Selected File Actions -->
+
+            <div class="upload-selected-actions">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="change-selected-file"
+              >
+                <i data-lucide="replace" aria-hidden="true"></i>
+
+                Change File
+              </button>
+
+              <button
+                type="submit"
+                class="btn btn-primary"
+                id="upload-submit-btn"
+                disabled
+              >
+                <i data-lucide="upload" aria-hidden="true"></i>
+
+                Upload &amp; Validate
+              </button>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               State 3 - Upload Processing
+               ========================================== -->
+
+          <div
+            class="upload-processing"
+            id="upload-processing"
+            data-upload-state="processing"
+            role="status"
+            aria-live="polite"
+            hidden
+          >
+            <!-- Processing Animation -->
+
+            <div class="upload-processing-visual" aria-hidden="true">
+              <div class="spinner spinner-lg"></div>
+            </div>
+
+            <h3 class="upload-processing-title">Processing Your Integration</h3>
+
+            <p
+              class="upload-processing-description"
+              id="upload-processing-message"
+            >
+              Uploading and validating your SAP CPI export.
+            </p>
+
+            <!-- Indeterminate Progress Bar -->
+
+            <div class="upload-progress-container">
+              <progress
+                class="progress-bar upload-progress-bar"
+                id="upload-progress"
+                aria-label="Upload and validation in progress"
+              ></progress>
+            </div>
+
+            <!-- Processing Dots -->
+
+            <div class="processing-dots" aria-hidden="true">
+              <span></span>
+
+              <span></span>
+
+              <span></span>
+            </div>
+
+            <p class="upload-processing-hint">
+              Please keep this page open while processing completes.
+            </p>
+          </div>
+        </form>
+
+        <!-- ==========================================
+             State 4 - Successful Upload
+             ========================================== -->
+
+        <div
+          class="upload-success"
+          id="upload-success"
+          data-upload-state="success"
+          hidden
+        >
+          <!-- Success Header -->
+
+          <div class="upload-success-header">
+            <div class="upload-success-icon" aria-hidden="true">
+              <i data-lucide="circle-check"></i>
+            </div>
+
+            <div class="upload-success-content">
+              <h3
+                class="upload-success-title"
+                id="upload-success-title"
+                tabindex="-1"
+              >
+                Integration Validated Successfully
+              </h3>
+
+              <p class="upload-success-description">
+                Your SAP CPI export is ready for analysis.
+              </p>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               Uploaded File Details
+               ========================================== -->
+
+          <div class="upload-result-file">
+            <div class="icon-box icon-blue">
+              <i data-lucide="file-archive" aria-hidden="true"></i>
+            </div>
+
+            <div class="upload-file-details">
+              <p class="upload-file-name" id="uploaded-file-name">
+                SAP CPI Export
+              </p>
+
+              <div class="upload-file-metadata">
+                <span id="uploaded-file-size"></span>
+
+                <span class="upload-metadata-divider" aria-hidden="true"></span>
+
+                <span id="uploaded-export-type"></span>
+              </div>
+            </div>
+
+            <!-- Delete Uploaded Integration -->
+
+            <button
+              type="button"
+              class="upload-icon-button upload-delete-button"
+              id="delete-upload-btn"
+              aria-label="Delete uploaded integration package"
+              aria-haspopup="dialog"
+              aria-controls="delete-confirmation-modal"
+              title="Delete upload"
+            >
+              <i data-lucide="trash-2" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- ==========================================
+               Integration Statistics
+               ========================================== -->
+
+          <div class="upload-statistics">
+            <div class="upload-statistics-header">
+              <h4>Integration Overview</h4>
+            </div>
+
+            <dl class="upload-statistics-grid">
+              <!-- Integration Flows -->
+
+              <div class="upload-stat-card">
+                <dt>
+                  <i data-lucide="workflow" aria-hidden="true"></i>
+
+                  iFlows
+                </dt>
+
+                <dd id="upload-stat-iflows">—</dd>
+              </div>
+
+              <!-- Processes -->
+
+              <div class="upload-stat-card">
+                <dt>
+                  <i data-lucide="git-branch" aria-hidden="true"></i>
+
+                  Processes
+                </dt>
+
+                <dd id="upload-stat-processes">—</dd>
+              </div>
+
+              <!-- Participants -->
+
+              <div class="upload-stat-card">
+                <dt>
+                  <i data-lucide="users" aria-hidden="true"></i>
+
+                  Participants
+                </dt>
+
+                <dd id="upload-stat-participants">—</dd>
+              </div>
+
+              <!-- Message Flows -->
+
+              <div class="upload-stat-card">
+                <dt>
+                  <i data-lucide="send" aria-hidden="true"></i>
+
+                  Message Flows
+                </dt>
+
+                <dd id="upload-stat-message-flows">—</dd>
+              </div>
+
+              <!-- Sequence Flows -->
+
+              <div class="upload-stat-card">
+                <dt>
+                  <i data-lucide="arrow-right-left" aria-hidden="true"></i>
+
+                  Sequence Flows
+                </dt>
+
+                <dd id="upload-stat-sequence-flows">—</dd>
+              </div>
+
+              <!-- Extracted Files -->
+
+              <div class="upload-stat-card">
+                <dt>
+                  <i data-lucide="files" aria-hidden="true"></i>
+
+                  Extracted Files
+                </dt>
+
+                <dd id="upload-stat-files">—</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- ==========================================
+               Validation Status
+               ========================================== -->
+
+          <div class="upload-validation-status" id="upload-validation-status">
+            <!-- Validation Successful -->
+
+            <div class="alert alert-success" id="upload-no-warnings" hidden>
+              <i data-lucide="shield-check" aria-hidden="true"></i>
+
+              <p>Validation completed without warnings.</p>
+            </div>
+
+            <!-- Validation Warnings -->
+
+            <div class="alert alert-warning" id="upload-warnings" hidden>
+              <i data-lucide="triangle-alert" aria-hidden="true"></i>
+
+              <p id="upload-warning-message"></p>
+            </div>
+          </div>
+
+          <!-- ==========================================
+               Workspace Expiration
+               ========================================== -->
+
+          <div class="upload-expiry">
+            <i data-lucide="clock" aria-hidden="true"></i>
+
+            <span>
+              Session expires at
+
+              <time id="upload-expiry-time"></time>
+            </span>
+          </div>
+
+          <!-- ==========================================
+               Successful Upload Actions
+               ========================================== -->
+
+          <div class="upload-success-actions">
+
+  <button
+    type="button"
+    class="btn btn-secondary"
+    id="replace-upload-btn"
+  >
+    <i data-lucide="refresh-cw" aria-hidden="true"></i>
+
+    Upload Another File
+  </button>
+
+  <a
+    href="{{ url_for('main.dashboard') }}"
+    class="btn btn-primary arrow-hover"
+    id="view-dashboard-btn"
+  >
+    <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+
+    View Integration Dashboard
+
+    <i data-lucide="arrow-right" aria-hidden="true"></i>
+  </a>
+
+</div>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="replace-upload-btn"
+            >
+              <i data-lucide="refresh-cw" aria-hidden="true"></i>
+
+              Upload Another File
+            </button>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             State 5 - Error Feedback
+             ========================================== -->
+
+        <div
+          class="upload-error"
+          id="upload-error"
+          data-upload-state="error"
+          hidden
+        >
+          <div class="upload-error-icon" aria-hidden="true">
+            <i data-lucide="circle-alert"></i>
+          </div>
+
+          <div class="upload-error-content">
+            <h3
+              class="upload-error-title"
+              id="upload-error-title"
+              tabindex="-1"
+            >
+              Unable to Process Your File
+            </h3>
+
+            <p
+              class="upload-error-description"
+              id="upload-error-message"
+              role="alert"
+            ></p>
+          </div>
+
+          <!-- Retry Button -->
+
+          <button type="button" class="btn btn-secondary" id="upload-retry-btn">
+            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+
+            Try Again
+          </button>
+        </div>
+
+        <!-- ==========================================
+             Security Information
+             ========================================== -->
+
+        <div class="upload-security">
+          <!-- Secure Validation -->
+
+          <div class="upload-security-item">
+            <i data-lucide="shield-check" aria-hidden="true"></i>
+
+            <span>Secure Validation</span>
+          </div>
+
+          <span class="upload-security-divider" aria-hidden="true"></span>
+
+          <!-- Temporary Workspace -->
+
+          <div class="upload-security-item">
+            <i data-lucide="clock" aria-hidden="true"></i>
+
+            <span>
+              {{ config['TEMP_SESSION_EXPIRY_MINUTES'] }}-minute workspace
+            </span>
+          </div>
+
+          <span class="upload-security-divider" aria-hidden="true"></span>
+
+          <!-- Temporary Storage -->
+
+          <div class="upload-security-item">
+            <i data-lucide="lock-keyhole" aria-hidden="true"></i>
+
+            <span>Temporary Storage</span>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             Screen Reader Announcements
+             ========================================== -->
+
+        <div
+          class="upload-sr-only"
+          id="upload-announcement"
+          aria-live="polite"
+          aria-atomic="true"
+        ></div>
+
+        <!-- ==========================================
+             JavaScript Disabled Message
+             ========================================== -->
+
+        <noscript>
+          <div class="alert alert-warning">
+            Please enable JavaScript to upload and validate your SAP CPI
+            integration package.
+          </div>
+        </noscript>
+      </div>
+
+      <!-- ==========================================
+           Upload Help
+           ========================================== -->
+
+      <div class="upload-help">
+        <i data-lucide="circle-help" aria-hidden="true"></i>
+
+        <p>
+          Not sure how to export your SAP CPI iFlow?
+
+          <a
+            href="{{ url_for('main.guide') }}"
+            class="upload-guide-link link-animated"
+          >
+            View Guide
+
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </p>
+      </div>
+
+      <!-- ==========================================
+           Privacy Information
+           ========================================== -->
+
+      <p class="upload-privacy-note">
+        Upload validation does not send your integration artifacts to an
+        external AI service.
+
+        <a href="{{ url_for('main.privacy') }}" class="link-animated">
+          Privacy Policy
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       Custom Delete Confirmation Modal
+       ========================================== -->
+
+  <dialog
+    class="delete-modal"
+    id="delete-confirmation-modal"
+    aria-labelledby="delete-modal-title"
+    aria-describedby="delete-modal-description"
+  >
+    <div class="delete-modal-container">
+      <!-- ==========================================
+           Modal Header
+           ========================================== -->
+
+      <div class="delete-modal-header">
+        <!-- Delete Illustration -->
+
+        <div class="delete-modal-icon" aria-hidden="true">
+          <i data-lucide="trash-2"></i>
+        </div>
+
+        <!-- Close Modal Button -->
+
+        <button
+          type="button"
+          class="delete-modal-close"
+          id="delete-modal-close"
+          aria-label="Close confirmation dialog"
+          title="Close"
+        >
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- ==========================================
+           Modal Content
+           ========================================== -->
+
+      <div class="delete-modal-content">
+        <h3 class="delete-modal-title" id="delete-modal-title">
+          Delete uploaded integration?
+        </h3>
+
+        <p class="delete-modal-description" id="delete-modal-description">
+          This will remove your uploaded integration and its temporary workspace
+          from FlowDocs AI. This action cannot be undone.
+        </p>
+      </div>
+
+      <!-- ==========================================
+           Dynamic File Information
+           ========================================== -->
+
+      <div class="delete-modal-file">
+        <!-- File Icon -->
+
+        <div class="delete-modal-file-icon" aria-hidden="true">
+          <i data-lucide="file-archive"></i>
+        </div>
+
+        <!-- File Details -->
+
+        <div class="delete-modal-file-details">
+          <p class="delete-modal-file-name" id="delete-modal-file-name">
+            SAP CPI Export
+          </p>
+
+          <div class="delete-modal-file-metadata">
+            <!-- Dynamic File Size -->
+
+            <span id="delete-modal-file-size"></span>
+
+            <span class="delete-modal-file-divider" aria-hidden="true"></span>
+
+            <!-- Dynamic Export Type -->
+
+            <span id="delete-modal-export-type"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           File Deletion Information
+           ========================================== -->
+
+      <div class="delete-modal-note">
+        <i data-lucide="info" aria-hidden="true"></i>
+
+        <p>Your original file on your device will not be affected.</p>
+      </div>
+
+      <!-- ==========================================
+           Modal Actions
+           ========================================== -->
+
+      <div class="delete-modal-actions">
+        <!-- Cancel Button -->
+
+        <button
+          type="button"
+          class="btn btn-secondary delete-modal-cancel"
+          id="delete-modal-cancel"
+          autofocus
+        >
+          Cancel
+        </button>
+
+        <!-- Confirm Delete Button -->
+
+        <button
+          type="button"
+          class="btn delete-modal-confirm"
+          id="delete-modal-confirm"
+        >
+          <i data-lucide="trash-2" aria-hidden="true"></i>
+
+          <span>Delete File</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==========================================
+       Custom Success Toast Notification
+       ========================================== -->
+
+  <div class="upload-toast" id="upload-success-toast" hidden>
+    <div class="upload-toast-content">
+      <!-- Success Icon -->
+
+      <div class="upload-toast-icon" aria-hidden="true">
+        <i data-lucide="circle-check"></i>
+      </div>
+
+      <!-- Notification Content -->
+
+      <div
+        class="upload-toast-message"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <p class="upload-toast-title" id="upload-toast-title">
+          File deleted successfully
+        </p>
+
+        <p class="upload-toast-description" id="upload-toast-description">
+          Your uploaded integration has been removed.
+        </p>
+      </div>
+
+      <!-- Dismiss Notification -->
+
+      <button
+        type="button"
+        class="upload-toast-close"
+        id="upload-toast-close"
+        aria-label="Dismiss notification"
+        title="Dismiss notification"
+      >
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Notification Duration Indicator -->
+
+    <div class="upload-toast-progress" aria-hidden="true"></div>
+  </div>
+</section>

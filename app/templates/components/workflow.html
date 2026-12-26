@@ -1,0 +1,156 @@
+<section class="workflow-section" aria-labelledby="workflow-title">
+  <div class="container">
+    <div class="workflow-wrapper" data-reveal>
+      <!-- Background -->
+
+      <div class="workflow-grid" aria-hidden="true"></div>
+
+      <h2 id="workflow-title" class="sr-only">
+        Documentation Generation Workflow
+      </h2>
+
+      <div class="workflow-diagram">
+        <!-- Input ZIP -->
+
+        <div class="workflow-input">
+          <div class="workflow-card input-card">
+            <div class="workflow-icon icon-blue">
+              <i data-lucide="file-archive"></i>
+            </div>
+
+            <h3>SAP CPI iFlow</h3>
+
+            <p>Exported Integration Flow</p>
+
+            <span class="badge badge-primary"> ZIP File </span>
+          </div>
+        </div>
+
+        <!-- Input Connection -->
+
+        <div class="workflow-connector" aria-hidden="true">
+          <div class="connection-line"></div>
+
+          <div class="data-particle"></div>
+
+          <div class="data-particle particle-delay"></div>
+        </div>
+
+        <!-- AI Processing -->
+
+        <div class="workflow-center">
+          <div class="ai-visual">
+            <div class="ai-ring ring-outer"></div>
+
+            <div class="ai-ring ring-inner"></div>
+
+            <div class="ai-core">
+              <i data-lucide="sparkles"></i>
+            </div>
+          </div>
+
+          <h3>FlowDocs AI</h3>
+
+          <p>Parsing &amp; AI Analysis</p>
+        </div>
+
+        <!-- Output Connections -->
+
+        <div class="workflow-branches" aria-hidden="true">
+          <svg
+            viewBox="0 0 120 260"
+            preserveAspectRatio="none"
+            class="branch-svg"
+          >
+            <path
+              class="branch-path"
+              d="M0 130 H40 Q60 130 60 110
+                               V50 Q60 30 80 30 H120"
+            />
+
+            <path class="branch-path" d="M0 130 H120" />
+
+            <path
+              class="branch-path"
+              d="M0 130 H40 Q60 130 60 150
+                               V210 Q60 230 80 230 H120"
+            />
+
+            <circle r="4" class="branch-particle">
+              <animateMotion
+                dur="3s"
+                repeatCount="indefinite"
+                path="M0 130 H40 Q60 130 60 110
+                                      V50 Q60 30 80 30 H120"
+              />
+            </circle>
+
+            <circle r="4" class="branch-particle">
+              <animateMotion
+                dur="2.5s"
+                repeatCount="indefinite"
+                path="M0 130 H120"
+              />
+            </circle>
+
+            <circle r="4" class="branch-particle">
+              <animateMotion
+                dur="3s"
+                begin="1s"
+                repeatCount="indefinite"
+                path="M0 130 H40 Q60 130 60 150
+                                      V210 Q60 230 80 230 H120"
+              />
+            </circle>
+          </svg>
+        </div>
+
+        <!-- Output Documents -->
+
+        <div class="workflow-outputs">
+          <!-- PDF -->
+
+          <div class="output-card">
+            <div class="output-icon output-pdf">
+              <i data-lucide="file-text"></i>
+            </div>
+
+            <div class="output-content">
+              <h3>PDF</h3>
+
+              <p>Technical Document</p>
+            </div>
+          </div>
+
+          <!-- DOCX -->
+
+          <div class="output-card">
+            <div class="output-icon output-docx">
+              <i data-lucide="file-type"></i>
+            </div>
+
+            <div class="output-content">
+              <h3>DOCX</h3>
+
+              <p>Editable Document</p>
+            </div>
+          </div>
+
+          <!-- Markdown -->
+
+          <div class="output-card">
+            <div class="output-icon output-markdown">
+              <i data-lucide="file-code-2"></i>
+            </div>
+
+            <div class="output-content">
+              <h3>Markdown</h3>
+
+              <p>Developer Format</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

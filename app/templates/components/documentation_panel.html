@@ -1,0 +1,390 @@
+<!-- ==========================================
+     FlowDocs AI - Integration Documentation
+     ========================================== -->
+
+<section
+  class="documentation-panel"
+  id="documentation-panel"
+  data-status-url="{{ url_for('documentation.documentation_status') }}"
+  data-generate-url="{{ url_for('documentation.generate_documentation') }}"
+  data-documentation-url="{{ url_for('documentation.get_documentation') }}"
+  data-pdf-url="{{ url_for('documentation.download_documentation_pdf') }}"
+  data-docx-url="{{ url_for('documentation.download_documentation_docx') }}"
+  aria-labelledby="documentation-title"
+>
+  <!-- CSRF Protection -->
+
+  <input
+    type="hidden"
+    id="documentation-csrf-token"
+    value="{{ csrf_token() }}"
+  />
+
+  <!-- ======================================
+       Documentation Header
+       ====================================== -->
+
+  <div class="documentation-header">
+    <div class="documentation-header-icon">
+      <i data-lucide="file-text" aria-hidden="true"></i>
+    </div>
+
+    <div class="documentation-header-content">
+      <h2 id="documentation-title">Integration Documentation</h2>
+
+      <p>
+        Generate understandable integration explanations and detailed technical
+        documentation for your SAP CPI integration flows.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      id="documentation-action-btn"
+      disabled
+    >
+      <i data-lucide="sparkles" aria-hidden="true"></i>
+
+      <span id="documentation-action-label"> Generate Documentation </span>
+    </button>
+  </div>
+
+  <!-- ======================================
+       Documentation Status
+       ====================================== -->
+
+  <p
+    class="documentation-status"
+    id="documentation-status"
+    role="status"
+    aria-live="polite"
+  >
+    Checking documentation availability...
+  </p>
+
+  <!-- ======================================
+       Loading State
+       ====================================== -->
+
+  <div
+    class="documentation-loading"
+    id="documentation-loading"
+    role="status"
+    aria-live="polite"
+    hidden
+  >
+    <div class="spinner spinner-lg" aria-hidden="true"></div>
+
+    <h3>Generating Integration Documentation</h3>
+
+    <p>
+      Preparing generalized explanations and detailed technical documentation.
+      Please keep this page open.
+    </p>
+
+    <div class="processing-dots" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <!-- ======================================
+       Error State
+       ====================================== -->
+
+  <div class="documentation-error" id="documentation-error" role="alert" hidden>
+    <i data-lucide="circle-alert" aria-hidden="true"></i>
+
+    <p id="documentation-error-message"></p>
+  </div>
+
+  <!-- ======================================
+       Documentation Preview
+       ====================================== -->
+
+  <div class="documentation-preview" id="documentation-preview" hidden>
+    <!-- ==================================
+         Preview Header
+         ================================== -->
+
+    <div class="documentation-preview-header">
+      <div>
+        <h3 id="documentation-preview-title" tabindex="-1">
+          Documentation Preview
+        </h3>
+
+        <p id="documentation-generated-at"></p>
+      </div>
+
+      <!-- ==================================
+           Preview Action Buttons
+           ================================== -->
+
+      <div class="documentation-preview-actions">
+        <!-- Download PDF -->
+
+        <button
+          type="button"
+          class="btn btn-primary documentation-export-pdf"
+          id="documentation-download-pdf"
+          aria-describedby="documentation-download-description"
+          disabled
+        >
+          <i data-lucide="file-down" aria-hidden="true"></i>
+
+          <span id="documentation-pdf-label"> Download PDF </span>
+        </button>
+
+        <!-- Download DOCX -->
+
+        <button
+          type="button"
+          class="btn btn-secondary documentation-export-docx"
+          id="documentation-download-docx"
+          aria-describedby="documentation-download-description"
+          disabled
+        >
+          <i data-lucide="file-text" aria-hidden="true"></i>
+
+          <span id="documentation-docx-label"> Download DOCX </span>
+        </button>
+
+        <!-- Close Preview -->
+
+        <button
+          type="button"
+          class="btn btn-secondary documentation-close-btn"
+          id="documentation-close-preview"
+        >
+          <i data-lucide="x" aria-hidden="true"></i>
+
+          Close Preview
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================================
+         Combined Download Information
+         ================================== -->
+
+    <p
+      class="documentation-download-description"
+      id="documentation-download-description"
+    >
+      Each download includes both documentation types for all integration flows.
+      PDF is suitable for sharing, while DOCX provides an editable Microsoft
+      Word document.
+    </p>
+
+    <!-- ==================================
+         Download Feedback
+         ================================== -->
+
+    <p
+      class="documentation-download-status"
+      id="documentation-download-status"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></p>
+
+    <!-- ==================================
+         Integration Flow Selector
+         ================================== -->
+
+    <div
+      class="documentation-flow-selector"
+      id="documentation-flow-selector"
+      hidden
+    >
+      <label for="documentation-flow-select"> Select Integration Flow </label>
+
+      <select id="documentation-flow-select"></select>
+    </div>
+
+    <!-- ==================================
+         Documentation Type Tabs
+         ================================== -->
+
+    <div
+      class="documentation-tabs"
+      id="documentation-tabs"
+      role="tablist"
+      aria-label="Documentation type"
+    >
+      <!-- Generalized Explanation Tab -->
+
+      <button
+        type="button"
+        class="documentation-tab is-active"
+        id="documentation-general-tab"
+        role="tab"
+        aria-selected="true"
+        aria-controls="documentation-preview-content"
+        data-documentation-type="general"
+        tabindex="0"
+      >
+        <i data-lucide="book-open" aria-hidden="true"></i>
+
+        <span>Generalized Explanation</span>
+      </button>
+
+      <!-- Technical Documentation Tab -->
+
+      <button
+        type="button"
+        class="documentation-tab"
+        id="documentation-technical-tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="documentation-preview-content"
+        data-documentation-type="technical"
+        tabindex="-1"
+      >
+        <i data-lucide="file-code" aria-hidden="true"></i>
+
+        <span>Technical Documentation</span>
+      </button>
+    </div>
+
+    <!-- ==================================
+         Documentation Preview Content
+         ================================== -->
+
+    <div
+      id="documentation-preview-content"
+      class="documentation-preview-content"
+      role="tabpanel"
+      aria-labelledby="documentation-general-tab"
+      tabindex="0"
+    ></div>
+
+    <!-- ==================================
+         Documentation Review Notice
+         ================================== -->
+
+    <div class="documentation-review-note">
+      <i data-lucide="info" aria-hidden="true"></i>
+
+      <p>
+        Review generated explanations and technical documentation before using
+        them for implementation or production decisions. Runtime behavior has
+        not been verified.
+      </p>
+    </div>
+  </div>
+
+  <!-- ======================================
+       AI Consent Dialog
+       ====================================== -->
+
+  <dialog
+    class="documentation-dialog"
+    id="documentation-consent-dialog"
+    aria-labelledby="documentation-consent-title"
+    aria-describedby="documentation-consent-description"
+  >
+    <!-- Dialog Header -->
+
+    <div class="documentation-dialog-header">
+      <div class="documentation-dialog-icon">
+        <i data-lucide="shield-check" aria-hidden="true"></i>
+      </div>
+
+      <button
+        type="button"
+        class="documentation-dialog-close"
+        id="documentation-dialog-close"
+        aria-label="Close consent dialog"
+      >
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Dialog Title -->
+
+    <h2 id="documentation-consent-title">Generate AI Documentation</h2>
+
+    <p id="documentation-consent-description">
+      Sanitized technical information from your integration will be sent to
+      Google Gemini to generate generalized explanations and detailed technical
+      documentation.
+    </p>
+
+    <!-- ==================================
+         Information Shared
+         ================================== -->
+
+    <ul class="documentation-consent-list">
+      <li>
+        <i data-lucide="check-circle" aria-hidden="true"></i>
+
+        Integration structure and technical component types
+      </li>
+
+      <li>
+        <i data-lucide="check-circle" aria-hidden="true"></i>
+
+        Adapter, routing and process metadata
+      </li>
+
+      <li>
+        <i data-lucide="shield-check" aria-hidden="true"></i>
+
+        Original identifiers, credentials and raw scripts are excluded
+      </li>
+    </ul>
+
+    <!-- ==================================
+         Privacy Notice
+         ================================== -->
+
+    <p class="documentation-consent-notice">
+      Sanitized integration architecture is still shared with an external AI
+      provider and may contain confidential technical information. The
+      provider's free tier may use submitted information for product
+      improvement. Only continue if you are authorized to share this
+      information.
+    </p>
+
+    <!-- ==================================
+         Consent Checkbox
+         ================================== -->
+
+    <label class="documentation-consent-checkbox">
+      <input type="checkbox" id="documentation-consent-checkbox" />
+
+      <span>
+        I consent to Google Gemini processing the sanitized integration
+        information to generate both documentation types.
+      </span>
+    </label>
+
+    <!-- ==================================
+         Dialog Actions
+         ================================== -->
+
+    <div class="documentation-dialog-actions">
+      <button
+        type="button"
+        class="btn btn-secondary"
+        id="documentation-consent-cancel"
+      >
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        id="documentation-consent-confirm"
+        disabled
+      >
+        <i data-lucide="sparkles" aria-hidden="true"></i>
+
+        Generate
+      </button>
+    </div>
+  </dialog>
+</section>

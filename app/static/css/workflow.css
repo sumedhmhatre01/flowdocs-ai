@@ -1,0 +1,679 @@
+/* ==========================================
+   FlowDocs AI - Workflow Illustration
+   ========================================== */
+
+.workflow-section {
+  position: relative;
+
+  padding: 48px 0 96px;
+
+  background: linear-gradient(180deg, #f5f7ff 0%, #ffffff 100%);
+}
+
+/* Workflow Wrapper */
+
+.workflow-wrapper {
+  position: relative;
+  isolation: isolate;
+
+  max-width: 1080px;
+  margin-inline: auto;
+
+  padding: 70px 48px;
+
+  background: rgba(255, 255, 255, 0.85);
+
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-3xl);
+
+  box-shadow:
+    0 20px 70px rgba(37, 99, 235, 0.08),
+    0 4px 16px rgba(15, 23, 42, 0.04);
+
+  overflow: hidden;
+}
+
+/* Background Grid */
+
+.workflow-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+
+  background-size: 22px 22px;
+
+  opacity: 0.35;
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Diagram Layout */
+
+.workflow-diagram {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    1fr
+    0.55fr
+    1.1fr
+    0.65fr
+    1.2fr;
+
+  align-items: center;
+}
+
+.workflow-diagram > * {
+  min-width: 0;
+}
+
+/* ==========================================
+   Input ZIP Card
+   ========================================== */
+
+.workflow-input {
+  display: flex;
+  justify-content: center;
+}
+
+.workflow-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: var(--space-3);
+
+  width: 100%;
+  max-width: 210px;
+
+  padding: 28px 12px;
+
+  background: var(--color-white);
+
+  border: 1px solid #dbeafe;
+  border-radius: var(--radius-xl);
+
+  box-shadow: var(--shadow-md);
+
+  text-align: center;
+}
+
+.input-card {
+  animation: workflowFloat 5s ease-in-out infinite;
+}
+
+.workflow-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 68px;
+  height: 68px;
+
+  border-radius: var(--radius-xl);
+}
+
+.workflow-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.workflow-card h3 {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+}
+
+.workflow-card p {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+/* ==========================================
+   Input Connection
+   ========================================== */
+
+.workflow-connector {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  height: 24px;
+}
+
+.connection-line {
+  width: 100%;
+
+  border-top: 2px dashed #a5b4fc;
+}
+
+.data-particle {
+  position: absolute;
+  top: 50%;
+  left: 0;
+
+  width: 9px;
+  height: 9px;
+
+  background: var(--color-blue);
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.5);
+
+  animation: particleMove 2.8s linear infinite;
+}
+
+.particle-delay {
+  animation-delay: -1.4s;
+}
+
+/* ==========================================
+   AI Processing Center
+   ========================================== */
+
+.workflow-center {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.ai-visual {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: min(180px, 100%);
+  aspect-ratio: 1;
+
+  margin-bottom: 20px;
+}
+
+/* AI Background Glow */
+
+.ai-visual::before {
+  content: "";
+
+  position: absolute;
+  inset: 5%;
+
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.2), transparent 75%);
+
+  border-radius: 50%;
+}
+
+/* Rotating Rings */
+
+.ai-ring {
+  position: absolute;
+
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ring-outer {
+  inset: 0;
+
+  border: 2px dashed #c4b5fd;
+
+  animation: ringRotate 28s linear infinite;
+}
+
+.ring-inner {
+  inset: 12%;
+
+  border: 2px solid #dbeafe;
+
+  animation: ringRotate 18s linear infinite reverse;
+}
+
+.ring-outer::before,
+.ring-inner::before {
+  content: "";
+
+  position: absolute;
+
+  top: -5px;
+  left: 50%;
+
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+}
+
+.ring-outer::before {
+  background: var(--color-violet);
+}
+
+.ring-inner::before {
+  background: var(--color-blue);
+}
+
+/* AI Core */
+
+.ai-core {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 54%;
+  aspect-ratio: 1;
+
+  background: var(--gradient-primary);
+
+  border-radius: 28%;
+
+  color: var(--color-white);
+
+  animation: aiGlow 4s ease-in-out infinite;
+}
+
+.ai-core svg {
+  width: 50%;
+  height: 50%;
+}
+
+.workflow-center h3 {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-extrabold);
+
+  margin-bottom: 6px;
+}
+
+.workflow-center p {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+/* ==========================================
+   Output Connections
+   ========================================== */
+
+.workflow-branches {
+  position: relative;
+
+  width: 100%;
+  height: 260px;
+}
+
+.branch-svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+}
+
+.branch-path {
+  fill: none;
+
+  stroke: #a5b4fc;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+
+  vector-effect: non-scaling-stroke;
+}
+
+.branch-particle {
+  fill: var(--color-violet);
+}
+
+/* ==========================================
+   Output Document Cards
+   ========================================== */
+
+.workflow-outputs {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.output-card {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-height: 80px;
+
+  padding: 14px;
+
+  background: var(--color-white);
+
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-sm);
+
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal),
+    border-color var(--transition-normal);
+}
+
+.output-card:hover {
+  transform: translateY(-4px);
+
+  border-color: #bfdbfe;
+
+  box-shadow: var(--shadow-md);
+}
+
+.output-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  border-radius: var(--radius-md);
+}
+
+.output-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.output-pdf {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.output-docx {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.output-markdown {
+  background: #ede9fe;
+  color: #7c3aed;
+}
+
+.output-content {
+  min-width: 0;
+}
+
+.output-content h3 {
+  margin-bottom: 4px;
+
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+}
+
+.output-content p {
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+/* ==========================================
+   Workflow Animations
+   ========================================== */
+
+@keyframes workflowFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes particleMove {
+  0% {
+    left: 0;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    left: 100%;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes ringRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aiGlow {
+  0%,
+  100% {
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 12px 42px rgba(124, 58, 237, 0.4);
+  }
+}
+
+/* ==========================================
+   Tablet Responsiveness
+   ========================================== */
+
+@media (max-width: 1024px) {
+  .workflow-wrapper {
+    padding: 56px 24px;
+  }
+
+  .workflow-card h3 {
+    font-size: var(--text-base);
+  }
+
+  .workflow-card p {
+    font-size: var(--text-xs);
+  }
+
+  .output-card {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .output-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .output-content h3 {
+    font-size: var(--text-sm);
+  }
+}
+
+/* ==========================================
+   Mobile Responsiveness
+   ========================================== */
+
+@media (max-width: 900px) {
+  .workflow-section {
+    padding: 32px 0 64px;
+  }
+
+  .workflow-wrapper {
+    padding: 40px 20px;
+    border-radius: var(--radius-xl);
+  }
+
+  .workflow-diagram {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+  }
+
+  .workflow-input {
+    width: 100%;
+  }
+
+  .workflow-card {
+    max-width: 240px;
+    padding: 22px 16px;
+  }
+
+  .workflow-connector {
+    width: 20px;
+    height: 64px;
+
+    justify-content: center;
+  }
+
+  .connection-line {
+    width: 0;
+    height: 100%;
+
+    border-top: none;
+    border-left: 2px dashed #a5b4fc;
+  }
+
+  .data-particle {
+    left: 50%;
+    top: 0;
+
+    animation-name: particleMoveVertical;
+  }
+
+  .ai-visual {
+    width: 150px;
+  }
+
+  .workflow-center {
+    width: 100%;
+  }
+
+  .workflow-branches {
+    display: flex;
+    justify-content: center;
+
+    width: 20px;
+    height: 60px;
+
+    margin-top: 12px;
+  }
+
+  .branch-svg {
+    display: none;
+  }
+
+  .workflow-branches::before {
+    content: "";
+
+    height: 100%;
+
+    border-left: 2px dashed #a5b4fc;
+  }
+
+  .workflow-branches::after {
+    content: "";
+
+    position: absolute;
+    left: 50%;
+
+    width: 9px;
+    height: 9px;
+
+    background: var(--color-violet);
+
+    border-radius: 50%;
+
+    animation: particleMoveVertical 2.5s linear infinite;
+  }
+
+  .workflow-outputs {
+    width: 100%;
+    max-width: 320px;
+
+    gap: 14px;
+  }
+
+  .output-card {
+    min-height: 76px;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .output-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .output-content h3 {
+    font-size: var(--text-base);
+  }
+}
+
+@keyframes particleMoveVertical {
+  0% {
+    top: 0;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    top: 100%;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* ==========================================
+   Reduced Motion Accessibility
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .data-particle,
+  .branch-particle,
+  .workflow-branches::after {
+    display: none;
+  }
+
+  .input-card,
+  .ai-core,
+  .ai-ring {
+    animation: none;
+  }
+
+  .output-card:hover {
+    transform: none;
+  }
+}

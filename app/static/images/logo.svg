@@ -1,0 +1,86 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 64 64"
+    width="64"
+    height="64"
+    fill="none"
+    role="img"
+    aria-labelledby="logoTitle">
+
+    <title id="logoTitle">FlowDocs AI</title>
+
+    <!-- Brand Gradient -->
+
+    <defs>
+
+        <linearGradient
+            id="brandGradient"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%">
+
+            <stop
+                offset="0%"
+                stop-color="#2563EB"/>
+
+            <stop
+                offset="100%"
+                stop-color="#7C3AED"/>
+
+        </linearGradient>
+
+    </defs>
+
+    <!-- Background -->
+
+    <rect
+        width="64"
+        height="64"
+        rx="17"
+        fill="url(#brandGradient)"/>
+
+    <!-- Document Outline -->
+
+    <path
+        d="M24 13
+           H38
+           L49 24
+           V48
+           Q49 52 45 52
+           H24
+           Q20 52 20 48
+           V17
+           Q20 13 24 13Z"
+        stroke="#FFFFFF"
+        stroke-width="2.5"
+        stroke-linejoin="round"/>
+
+    <!-- Document Fold -->
+
+    <path
+        d="M38 13 V24 H49"
+        stroke="#FFFFFF"
+        stroke-width="2.5"
+        stroke-linejoin="round"/>
+
+    <!-- Integration Flow -->
+
+    <path
+        d="M12 30 H30 V42 H40"
+        stroke="#FFFFFF"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+    <!-- Integration Nodes -->
+
+    <circle cx="12" cy="30" r="3.5" fill="#FFFFFF"/>
+
+    <circle cx="30" cy="30" r="3.5" fill="#FFFFFF"/>
+
+    <circle cx="30" cy="42" r="3.5" fill="#FFFFFF"/>
+
+    <circle cx="40" cy="42" r="3.5" fill="#FFFFFF"/>
+
+</svg>

@@ -1,0 +1,2576 @@
+/* ==========================================
+   FlowDocs AI - Upload Section
+   ========================================== */
+
+/* ==========================================
+   1. Section Layout
+   ========================================== */
+
+.upload-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: var(--section-padding);
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f8fbff 35%,
+    #f5f7ff 75%,
+    #ffffff 100%
+  );
+  scroll-margin-top: var(--navbar-height);
+}
+
+.upload-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.upload-section [hidden] {
+  display: none !important;
+}
+
+/* ==========================================
+   2. Background Decorations
+   ========================================== */
+
+.upload-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.upload-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(37, 99, 235, 0.13) 1px,
+    transparent 1px
+  );
+  background-size: 26px 26px;
+
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
+
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 0%,
+    transparent 75%
+  );
+}
+
+.upload-orb-left {
+  width: 380px;
+  height: 380px;
+  top: 20%;
+  left: -120px;
+  opacity: 0.09;
+}
+
+.upload-orb-right {
+  width: 420px;
+  height: 420px;
+  bottom: 8%;
+  right: -150px;
+  opacity: 0.09;
+}
+
+/* ==========================================
+   3. Section Header
+   ========================================== */
+
+.upload-header {
+  max-width: 760px;
+  margin-inline: auto;
+  margin-bottom: var(--space-12);
+  text-align: center;
+}
+
+.upload-badge {
+  margin-bottom: var(--space-5);
+  padding: 8px 18px;
+  border: 1px solid #ddd6fe;
+  letter-spacing: 0.03em;
+}
+
+.upload-section-title {
+  margin-bottom: var(--space-5);
+  font-family: var(--font-heading);
+  font-size: var(--text-section);
+  font-weight: var(--weight-extrabold);
+  line-height: var(--leading-heading);
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+}
+
+.upload-section-title .gradient-text {
+  background: var(--gradient-text);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.upload-section-description {
+  max-width: 620px;
+  margin-inline: auto;
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+}
+
+/* ==========================================
+   4. Upload Card
+   ========================================== */
+
+.upload-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 850px;
+  margin-inline: auto;
+}
+
+.upload-card {
+  position: relative;
+  width: 100%;
+  padding: var(--space-8);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(203, 213, 225, 0.75);
+  border-radius: var(--radius-3xl);
+
+  box-shadow:
+    0 24px 70px rgba(15, 23, 42, 0.07),
+    0 8px 25px rgba(37, 99, 235, 0.05);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  transition:
+    box-shadow var(--transition-normal),
+    border-color var(--transition-normal);
+}
+
+.upload-card:hover {
+  border-color: #bfdbfe;
+
+  box-shadow:
+    0 28px 80px rgba(15, 23, 42, 0.09),
+    0 10px 30px rgba(37, 99, 235, 0.07);
+}
+
+.upload-form {
+  width: 100%;
+  margin: 0;
+}
+
+/* ==========================================
+   5. Drag and Drop Area
+   ========================================== */
+
+.upload-section .upload-dropzone {
+  position: relative;
+  min-height: 400px;
+  padding: var(--space-12) var(--space-8);
+  gap: var(--space-5);
+  overflow: hidden;
+
+  background: linear-gradient(145deg, #f8fbff 0%, #f8f7ff 100%);
+
+  border: 2px dashed #b6cef9;
+  border-radius: var(--radius-2xl);
+
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    transform 300ms var(--ease-smooth);
+}
+
+.upload-section .upload-dropzone:hover,
+.upload-section .upload-dropzone:focus-within {
+  border-color: var(--color-blue);
+
+  background: linear-gradient(145deg, #eff6ff 0%, #f5f3ff 100%);
+
+  box-shadow: inset 0 0 30px rgba(37, 99, 235, 0.04);
+}
+
+.upload-section .upload-dropzone.is-dragging {
+  border-color: var(--color-violet);
+  background: #f0edff;
+
+  box-shadow:
+    0 0 0 5px rgba(124, 58, 237, 0.1),
+    inset 0 0 35px rgba(124, 58, 237, 0.06);
+
+  transform: scale(1.01);
+}
+
+/* ==========================================
+   6. Upload Illustration
+   ========================================== */
+
+.upload-illustration {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+  margin-bottom: var(--space-2);
+  pointer-events: none;
+}
+
+.upload-icon-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed rgba(37, 99, 235, 0.25);
+  background: rgba(219, 234, 254, 0.3);
+  animation: uploadRingRotate 25s linear infinite;
+}
+
+.upload-icon-ring-inner {
+  position: absolute;
+  inset: 15px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dbeafe 0%, #ede9fe 100%);
+  opacity: 0.85;
+  animation: uploadRingPulse 4s ease-in-out infinite;
+}
+
+.upload-section .upload-main-icon {
+  position: relative;
+  z-index: 2;
+  width: 88px;
+  height: 88px;
+  border-radius: 26px;
+  background: var(--gradient-primary);
+  color: var(--color-white);
+
+  box-shadow:
+    0 14px 30px rgba(37, 99, 235, 0.25),
+    0 6px 18px rgba(124, 58, 237, 0.15);
+
+  transition: transform 350ms var(--ease-smooth);
+}
+
+.upload-section .upload-main-icon svg {
+  width: 42px;
+  height: 42px;
+  stroke-width: 1.7;
+}
+
+.upload-dropzone:hover .upload-main-icon {
+  transform: translateY(-5px) scale(1.05);
+}
+
+.upload-dropzone.is-dragging .upload-main-icon {
+  transform: translateY(-8px) scale(1.1);
+}
+
+/* Floating Icons */
+
+.upload-floating-icon {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: var(--color-white);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+}
+
+.upload-floating-icon svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2;
+}
+
+.upload-floating-file {
+  top: 8px;
+  right: 2px;
+  color: var(--color-violet);
+  animation: uploadFloat 4s ease-in-out infinite;
+}
+
+.upload-floating-check {
+  bottom: 8px;
+  left: 2px;
+  color: var(--success);
+  animation: uploadFloat 5s ease-in-out infinite;
+  animation-delay: -2s;
+}
+
+/* Decorative Dots */
+
+.upload-decoration {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.upload-decoration-one {
+  top: 20px;
+  left: 8px;
+  width: 8px;
+  height: 8px;
+  background: #93c5fd;
+}
+
+.upload-decoration-two {
+  right: 9px;
+  bottom: 22px;
+  width: 10px;
+  height: 10px;
+  background: #c4b5fd;
+}
+
+/* ==========================================
+   7. Upload Instructions
+   ========================================== */
+
+.upload-instructions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.upload-section .upload-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-heading);
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.upload-section .upload-description {
+  margin: 0;
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+}
+
+.upload-browse-btn {
+  min-width: 190px;
+  margin-block: var(--space-1);
+}
+
+.upload-browse-btn svg {
+  transition: transform var(--transition-normal);
+}
+
+.upload-browse-btn:hover:not(:disabled) svg {
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   8. File Requirements
+   ========================================== */
+
+.upload-requirements {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.upload-format,
+.upload-size-limit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.upload-format svg {
+  width: 16px;
+  height: 16px;
+  color: var(--color-blue);
+}
+
+.upload-requirements-divider,
+.upload-metadata-divider {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #94a3b8;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   9. Selected File Preview
+   ========================================== */
+
+.upload-selected {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  background: var(--bg-secondary);
+}
+
+.upload-selected-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.upload-selected-header h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+.upload-file-preview,
+.upload-result-file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-5);
+  background: var(--color-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.upload-file-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.upload-file-name {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.upload-file-metadata {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.upload-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  cursor: pointer;
+
+  transition:
+    color var(--transition-normal),
+    background-color var(--transition-normal),
+    border-color var(--transition-normal);
+}
+
+.upload-icon-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.upload-icon-button:hover:not(:disabled) {
+  color: var(--error);
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.upload-icon-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.upload-selected-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* ==========================================
+   10. Processing State
+   ========================================== */
+
+.upload-processing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: var(--space-10) var(--space-6);
+  text-align: center;
+  border-radius: var(--radius-2xl);
+
+  background: linear-gradient(145deg, #f8fbff, #f5f3ff);
+}
+
+.upload-processing-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  margin-bottom: var(--space-6);
+  background: var(--color-white);
+  border: 1px solid #dbeafe;
+  border-radius: 50%;
+  box-shadow: var(--shadow-md);
+}
+
+.upload-processing-title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.upload-processing-description {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+.upload-progress-container {
+  width: 100%;
+  max-width: 360px;
+  margin-block: var(--space-6);
+}
+
+.upload-section .upload-progress-bar {
+  height: 7px;
+  background: #e0e7ff;
+}
+
+.upload-processing .processing-dots {
+  margin-bottom: var(--space-5);
+}
+
+.upload-processing-hint {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* ==========================================
+   11. Successful Upload
+   ========================================== */
+
+.upload-success {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.upload-success-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: linear-gradient(135deg, #f0fdf4, #f0fdfa);
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius-lg);
+}
+
+.upload-success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  background: var(--success-bg);
+  border-radius: 50%;
+  color: var(--success);
+}
+
+.upload-success-icon svg {
+  width: 32px;
+  height: 32px;
+  stroke-width: 2;
+}
+
+.upload-success-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.upload-success-title {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-heading);
+  color: #166534;
+}
+
+.upload-success-description {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: #166534;
+}
+
+.upload-result-file {
+  background: var(--bg-secondary);
+}
+
+/* ==========================================
+   12. Integration Statistics
+   ========================================== */
+
+.upload-statistics {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.upload-statistics-header h4 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+.upload-statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.upload-stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-5);
+  background: var(--gradient-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal),
+    border-color var(--transition-normal);
+}
+
+.upload-stat-card:hover {
+  transform: translateY(-3px);
+  border-color: #bfdbfe;
+  box-shadow: var(--shadow-sm);
+}
+
+.upload-stat-card dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.upload-stat-card dt svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--color-blue);
+}
+
+.upload-stat-card:nth-child(2) dt svg,
+.upload-stat-card:nth-child(5) dt svg {
+  color: var(--color-violet);
+}
+
+.upload-stat-card:nth-child(3) dt svg,
+.upload-stat-card:nth-child(6) dt svg {
+  color: #0891b2;
+}
+
+.upload-stat-card dd {
+  margin: 0;
+  font-family: var(--font-dashboard);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-extrabold);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   13. Validation and Expiration
+   ========================================== */
+
+.upload-validation-status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.upload-validation-status .alert {
+  align-items: center;
+}
+
+.upload-validation-status .alert p {
+  margin: 0;
+}
+
+.upload-expiry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.upload-expiry svg {
+  width: 17px;
+  height: 17px;
+  color: var(--color-blue);
+}
+
+.upload-expiry time {
+  font-weight: var(--weight-semibold);
+  color: var(--text-dark);
+}
+
+.upload-success-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* ==========================================
+   14. Error State
+   ========================================== */
+
+.upload-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+  gap: var(--space-5);
+  padding: var(--space-8);
+  text-align: center;
+  background: linear-gradient(145deg, #fffafa, #fef2f2);
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-2xl);
+}
+
+.upload-error-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: var(--error-bg);
+  border-radius: 50%;
+  color: var(--error);
+}
+
+.upload-error-icon svg {
+  width: 40px;
+  height: 40px;
+  stroke-width: 1.8;
+}
+
+.upload-error-title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-heading);
+  color: var(--text-primary);
+}
+
+.upload-error-description {
+  max-width: 480px;
+  margin: 0 auto;
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: #991b1b;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   15. Security Information
+   ========================================== */
+
+.upload-security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-light);
+}
+
+.upload-security-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+.upload-security-item svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.upload-security-item:nth-child(1) svg {
+  color: var(--success);
+}
+
+.upload-security-item:nth-child(3) svg {
+  color: var(--color-blue);
+}
+
+.upload-security-item:nth-child(5) svg {
+  color: var(--color-violet);
+}
+
+.upload-security-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--border-light);
+}
+
+/* ==========================================
+   16. Help and Privacy
+   ========================================== */
+
+.upload-help {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-8);
+  text-align: center;
+}
+
+.upload-help > svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.upload-help p {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+}
+
+.upload-section .upload-guide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: var(--space-1);
+  font-weight: var(--weight-semibold);
+  color: var(--color-blue);
+  text-decoration: none;
+}
+
+.upload-guide-link svg {
+  width: 15px;
+  height: 15px;
+  transition: transform var(--transition-normal);
+}
+
+.upload-guide-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.upload-privacy-note {
+  max-width: 650px;
+  margin: var(--space-4) auto 0;
+  text-align: center;
+  font-size: var(--text-xs);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+}
+
+.upload-privacy-note a {
+  margin-left: var(--space-1);
+  font-weight: var(--weight-semibold);
+  color: var(--color-blue);
+  text-decoration: none;
+}
+
+/* ==========================================
+   17. Accessibility
+   ========================================== */
+
+.upload-section button:focus-visible,
+.upload-section a:focus-visible {
+  outline: 3px solid var(--border-focus);
+  outline-offset: 4px;
+}
+
+.upload-success-title:focus-visible,
+.upload-error-title:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 5px;
+  border-radius: var(--radius-xs);
+}
+
+.upload-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================
+   18. Upload Animations
+   ========================================== */
+
+@keyframes uploadRingRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes uploadRingPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: scale(1.06);
+    opacity: 0.55;
+  }
+}
+
+@keyframes uploadFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes uploadStateReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.upload-selected:not([hidden]),
+.upload-processing:not([hidden]),
+.upload-success:not([hidden]),
+.upload-error:not([hidden]) {
+  animation: uploadStateReveal 350ms var(--ease-out) both;
+}
+
+/* ==========================================
+   19. Tablet Responsive Layout
+   ========================================== */
+
+@media (max-width: 1024px) {
+  .upload-wrapper {
+    max-width: 780px;
+  }
+
+  .upload-header {
+    margin-bottom: var(--space-10);
+  }
+
+  .upload-orb-left,
+  .upload-orb-right {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+/* ==========================================
+   20. Mobile Responsive Layout
+   ========================================== */
+
+@media (max-width: 768px) {
+  .upload-header {
+    margin-bottom: var(--space-8);
+  }
+
+  .upload-section-description {
+    font-size: var(--text-base);
+  }
+
+  .upload-card {
+    padding: var(--space-5);
+    border-radius: var(--radius-2xl);
+  }
+
+  .upload-section .upload-dropzone {
+    min-height: 350px;
+    padding: var(--space-8) var(--space-5);
+    gap: var(--space-4);
+  }
+
+  .upload-illustration {
+    width: 130px;
+    height: 130px;
+  }
+
+  .upload-section .upload-main-icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 22px;
+  }
+
+  .upload-section .upload-main-icon svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .upload-floating-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+
+  .upload-floating-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .upload-section .upload-title {
+    font-size: var(--text-xl);
+  }
+
+  .upload-section .upload-description {
+    font-size: var(--text-sm);
+  }
+
+  .upload-selected {
+    padding: var(--space-4);
+  }
+
+  .upload-file-preview,
+  .upload-result-file {
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .upload-statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .upload-stat-card {
+    padding: var(--space-4);
+  }
+
+  .upload-stat-card dd {
+    font-size: var(--text-2xl);
+  }
+
+  .upload-processing {
+    min-height: 350px;
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .upload-processing-title,
+  .upload-error-title {
+    font-size: var(--text-xl);
+  }
+
+  .upload-security {
+    gap: var(--space-3);
+  }
+
+  .upload-security-item {
+    font-size: var(--text-xs);
+  }
+
+  .upload-security-divider {
+    display: none;
+  }
+
+  .upload-icon-ring,
+  .upload-icon-ring-inner,
+  .upload-floating-icon {
+    animation: none;
+  }
+}
+
+/* ==========================================
+   21. Small Mobile Devices
+   ========================================== */
+
+@media (max-width: 480px) {
+  .upload-section-title {
+    font-size: 1.875rem;
+  }
+
+  .upload-section-description {
+    font-size: var(--text-sm);
+  }
+
+  .upload-card {
+    padding: var(--space-4);
+    border-radius: var(--radius-xl);
+  }
+
+  .upload-section .upload-dropzone {
+    min-height: 320px;
+    padding: var(--space-6) var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  .upload-illustration {
+    width: 115px;
+    height: 115px;
+  }
+
+  .upload-section .upload-main-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+  }
+
+  .upload-section .upload-main-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .upload-section .upload-title {
+    font-size: var(--text-lg);
+  }
+
+  .upload-browse-btn {
+    width: 100%;
+    max-width: 240px;
+    min-width: 0;
+  }
+
+  .upload-requirements {
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+  }
+
+  .upload-requirements-divider {
+    display: none;
+  }
+
+  .upload-selected-header h3 {
+    font-size: var(--text-lg);
+  }
+
+  .upload-file-preview,
+  .upload-result-file {
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .upload-file-preview .icon-box,
+  .upload-result-file .icon-box {
+    width: 40px;
+    height: 40px;
+  }
+
+  .upload-file-preview .icon-box svg,
+  .upload-result-file .icon-box svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .upload-file-name {
+    font-size: var(--text-sm);
+  }
+
+  .upload-file-metadata {
+    font-size: var(--text-xs);
+  }
+
+  .upload-selected-actions,
+  .upload-success-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  .upload-selected-actions .btn,
+  .upload-success-actions .btn {
+    width: 100%;
+    padding-inline: var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .upload-success-header {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--space-4);
+  }
+
+  .upload-success-title {
+    font-size: var(--text-lg);
+  }
+
+  .upload-stat-card {
+    padding: var(--space-3);
+  }
+
+  .upload-stat-card dt {
+    font-size: var(--text-xs);
+    flex-wrap: wrap;
+  }
+
+  .upload-stat-card dt svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .upload-processing-description,
+  .upload-error-description {
+    font-size: var(--text-sm);
+  }
+
+  .upload-error {
+    min-height: 300px;
+    padding: var(--space-5);
+  }
+
+  .upload-security {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .upload-help {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .upload-help p {
+    font-size: var(--text-sm);
+  }
+
+  .upload-privacy-note {
+    padding-inline: var(--space-2);
+  }
+}
+
+/* ==========================================
+   22. Reduced Motion Accessibility
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .upload-section *,
+  .upload-section *::before,
+  .upload-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .upload-section .upload-dropzone.is-dragging,
+  .upload-dropzone:hover .upload-main-icon,
+  .upload-dropzone.is-dragging .upload-main-icon,
+  .upload-stat-card:hover,
+  .upload-guide-link:hover svg,
+  .upload-browse-btn:hover:not(:disabled) svg {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   FlowDocs AI - Delete Confirmation Modal
+   ========================================== */
+
+/* ==========================================
+   1. Modal Base
+   ========================================== */
+
+.delete-modal {
+  position: fixed;
+
+  inset: 0;
+
+  width: min(480px, calc(100% - 32px));
+
+  max-width: none;
+
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+
+  margin: auto;
+  padding: 0;
+
+  border: none;
+  border-radius: var(--radius-2xl);
+
+  background: var(--color-white);
+
+  color: var(--text-primary);
+
+  font-family: var(--font-body);
+
+  box-shadow:
+    0 30px 80px rgba(15, 23, 42, 0.2),
+    0 12px 30px rgba(15, 23, 42, 0.08);
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  box-sizing: border-box;
+}
+
+/* Keep modal hidden until opened by JavaScript */
+
+.delete-modal:not([open]) {
+  display: none;
+}
+
+/* Active modal */
+
+.delete-modal[open] {
+  display: block;
+
+  animation: deleteModalEnter 0.28s var(--ease-out) both;
+}
+
+/* ==========================================
+   2. Modal Background Overlay
+   ========================================== */
+
+.delete-modal::backdrop {
+  background: rgba(15, 23, 42, 0.42);
+
+  backdrop-filter: blur(7px);
+
+  -webkit-backdrop-filter: blur(7px);
+}
+
+.delete-modal[open]::backdrop {
+  animation: deleteBackdropEnter 0.25s ease-out both;
+}
+
+/* Prevent background scrolling */
+
+html:has(.delete-modal[open]) {
+  overflow: hidden;
+}
+
+/* ==========================================
+   3. Modal Container
+   ========================================== */
+
+.delete-modal-container {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: var(--space-5);
+
+  width: 100%;
+
+  padding: var(--space-8);
+
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   4. Modal Header
+   ========================================== */
+
+.delete-modal-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: var(--space-4);
+}
+
+/* Delete Illustration */
+
+.delete-modal-icon {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 60px;
+
+  height: 60px;
+
+  flex-shrink: 0;
+
+  border-radius: var(--radius-full);
+
+  background: linear-gradient(135deg, #fff1f2 0%, #fee2e2 100%);
+
+  color: #dc2626;
+
+  box-shadow: 0 0 0 6px rgba(254, 226, 226, 0.35);
+}
+
+.delete-modal-icon svg {
+  width: 28px;
+
+  height: 28px;
+
+  stroke-width: 1.9;
+}
+
+.delete-modal[open] .delete-modal-icon {
+  animation: deleteIconEnter 0.4s ease-out both;
+}
+
+/* ==========================================
+   5. Modal Close Button
+   ========================================== */
+
+.delete-modal-close {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 36px;
+
+  height: 36px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: none;
+
+  border-radius: var(--radius-lg);
+
+  background: #f8fafc;
+
+  color: #64748b;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.delete-modal-close svg {
+  width: 19px;
+
+  height: 19px;
+
+  stroke-width: 2;
+}
+
+.delete-modal-close:hover {
+  background: #fee2e2;
+
+  color: #dc2626;
+
+  transform: rotate(8deg);
+}
+
+.delete-modal-close:active {
+  transform: scale(0.94);
+}
+
+.delete-modal-close:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.28);
+
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   6. Modal Text Content
+   ========================================== */
+
+.delete-modal-content {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: var(--space-2);
+
+  min-width: 0;
+}
+
+.delete-modal-title {
+  margin: 0;
+
+  font-family: var(--font-heading);
+
+  font-size: var(--text-xl);
+
+  font-weight: var(--weight-bold);
+
+  line-height: var(--leading-heading);
+
+  letter-spacing: -0.025em;
+
+  color: var(--color-navy);
+
+  overflow-wrap: anywhere;
+}
+
+.delete-modal-description {
+  margin: 0;
+
+  font-family: var(--font-body);
+
+  font-size: var(--text-sm);
+
+  font-weight: var(--weight-regular);
+
+  line-height: var(--leading-relaxed);
+
+  color: var(--text-secondary);
+}
+
+/* ==========================================
+   7. Modal File Preview
+   ========================================== */
+
+.delete-modal-file {
+  display: flex;
+
+  align-items: center;
+
+  gap: var(--space-3);
+
+  width: 100%;
+
+  min-width: 0;
+
+  padding: var(--space-4);
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: var(--radius-xl);
+
+  background: linear-gradient(135deg, #f8fafc 0%, #f5f8ff 100%);
+
+  box-sizing: border-box;
+}
+
+/* File Icon */
+
+.delete-modal-file-icon {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 46px;
+
+  height: 46px;
+
+  flex-shrink: 0;
+
+  border-radius: var(--radius-lg);
+
+  background: #dbeafe;
+
+  color: var(--color-blue);
+}
+
+.delete-modal-file-icon svg {
+  width: 23px;
+
+  height: 23px;
+
+  stroke-width: 1.8;
+}
+
+/* File Information */
+
+.delete-modal-file-details {
+  display: flex;
+
+  flex: 1;
+
+  flex-direction: column;
+
+  gap: var(--space-1);
+
+  min-width: 0;
+}
+
+.delete-modal-file-name {
+  margin: 0;
+
+  font-family: var(--font-body);
+
+  font-size: var(--text-sm);
+
+  font-weight: var(--weight-semibold);
+
+  line-height: var(--leading-normal);
+
+  color: var(--color-navy);
+
+  overflow-wrap: anywhere;
+
+  word-break: break-word;
+}
+
+/* File Size and Export Type */
+
+.delete-modal-file-metadata {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+  gap: var(--space-2);
+
+  min-width: 0;
+
+  font-size: var(--text-xs);
+
+  font-weight: var(--weight-regular);
+
+  line-height: var(--leading-normal);
+
+  color: var(--text-secondary);
+
+  overflow-wrap: anywhere;
+}
+
+.delete-modal-file-divider {
+  display: inline-block;
+
+  width: 4px;
+
+  height: 4px;
+
+  flex-shrink: 0;
+
+  border-radius: var(--radius-full);
+
+  background: #94a3b8;
+}
+
+/* ==========================================
+   8. Modal Information Note
+   ========================================== */
+
+.delete-modal-note {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: var(--space-2);
+
+  width: 100%;
+
+  min-width: 0;
+
+  box-sizing: border-box;
+}
+
+.delete-modal-note svg {
+  width: 17px;
+
+  height: 17px;
+
+  flex-shrink: 0;
+
+  margin-top: 2px;
+
+  color: var(--color-blue);
+
+  stroke-width: 1.9;
+}
+
+.delete-modal-note p {
+  margin: 0;
+
+  font-family: var(--font-body);
+
+  font-size: var(--text-xs);
+
+  font-weight: var(--weight-regular);
+
+  line-height: var(--leading-relaxed);
+
+  color: var(--text-secondary);
+}
+
+/* ==========================================
+   9. Modal Action Buttons
+   ========================================== */
+
+.delete-modal-actions {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: var(--space-3);
+
+  padding-top: var(--space-5);
+
+  border-top: 1px solid var(--border-light);
+}
+
+.delete-modal-actions .btn {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: var(--space-2);
+
+  width: 100%;
+
+  min-width: 0;
+
+  min-height: 46px;
+
+  padding: 12px 16px;
+
+  font-size: var(--text-sm);
+
+  font-weight: var(--weight-semibold);
+
+  border-radius: var(--radius-lg);
+
+  box-sizing: border-box;
+}
+
+/* Cancel Button */
+
+.delete-modal-cancel {
+  background: var(--color-white);
+
+  border: 1px solid #cbd5e1;
+
+  color: var(--text-primary);
+
+  box-shadow: none;
+
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.delete-modal-cancel:hover:not(:disabled) {
+  background: #f8fafc;
+
+  border-color: #94a3b8;
+
+  color: var(--color-navy);
+
+  transform: translateY(-1px);
+}
+
+.delete-modal-cancel:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Confirm Delete Button */
+
+.delete-modal-confirm {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+
+  border: 1px solid transparent;
+
+  color: #ffffff;
+
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+
+  cursor: pointer;
+
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.delete-modal-confirm svg {
+  width: 18px;
+
+  height: 18px;
+
+  flex-shrink: 0;
+
+  stroke-width: 2;
+}
+
+.delete-modal-confirm:hover:not(:disabled) {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+
+  color: #ffffff;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.28);
+}
+
+.delete-modal-confirm:active:not(:disabled) {
+  transform: translateY(0);
+
+  box-shadow: 0 3px 8px rgba(220, 38, 38, 0.2);
+}
+
+/* Keyboard Accessibility */
+
+.delete-modal-cancel:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.3);
+
+  outline-offset: 3px;
+}
+
+.delete-modal-confirm:focus-visible {
+  outline: 3px solid rgba(220, 38, 38, 0.3);
+
+  outline-offset: 3px;
+}
+
+/* Disabled State */
+
+.delete-modal-actions .btn:disabled,
+.delete-modal-close:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+/* ==========================================
+   10. Modal Animations
+   ========================================== */
+
+@keyframes deleteModalEnter {
+  from {
+    opacity: 0;
+
+    transform: translateY(16px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes deleteBackdropEnter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes deleteIconEnter {
+  0% {
+    opacity: 0;
+
+    transform: scale(0.8);
+  }
+
+  65% {
+    opacity: 1;
+
+    transform: scale(1.06);
+  }
+
+  100% {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+}
+
+/* ==========================================
+   11. Modal Closing Animation
+   ========================================== */
+
+.delete-modal[open].is-closing {
+  pointer-events: none;
+
+  animation: deleteModalExit 0.2s ease-in both;
+}
+
+.delete-modal[open].is-closing::backdrop {
+  animation: deleteBackdropExit 0.2s ease-in both;
+}
+
+@keyframes deleteModalExit {
+  from {
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+@keyframes deleteBackdropExit {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   FlowDocs AI - Success Toast Notification
+   ========================================== */
+
+/* ==========================================
+   12. Toast Base
+   ========================================== */
+
+.upload-toast {
+  --toast-duration: 4000ms;
+
+  position: fixed;
+
+  top: calc(var(--navbar-height) + 24px);
+
+  right: 24px;
+
+  z-index: 9999;
+
+  width: min(390px, calc(100% - 48px));
+
+  padding: 0;
+
+  border: 1px solid #dcfce7;
+
+  border-radius: var(--radius-xl);
+
+  background: var(--color-white);
+
+  color: var(--text-primary);
+
+  font-family: var(--font-body);
+
+  box-shadow:
+    0 16px 42px rgba(15, 23, 42, 0.12),
+    0 4px 12px rgba(15, 23, 42, 0.05);
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+}
+
+.upload-toast[hidden] {
+  display: none !important;
+}
+
+.upload-toast:not([hidden]) {
+  display: block;
+
+  animation: uploadToastEnter 0.35s var(--ease-out) both;
+}
+
+/* ==========================================
+   13. Toast Content
+   ========================================== */
+
+.upload-toast-content {
+  display: flex;
+
+  align-items: center;
+
+  gap: var(--space-3);
+
+  padding: var(--space-4);
+
+  box-sizing: border-box;
+}
+
+/* Success Icon */
+
+.upload-toast-icon {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 44px;
+
+  height: 44px;
+
+  flex-shrink: 0;
+
+  border-radius: var(--radius-full);
+
+  background: #dcfce7;
+
+  color: #15803d;
+}
+
+.upload-toast-icon svg {
+  width: 23px;
+
+  height: 23px;
+
+  stroke-width: 2;
+}
+
+.upload-toast:not([hidden]) .upload-toast-icon {
+  animation: uploadToastIconEnter 0.45s ease-out both;
+}
+
+/* Notification Message */
+
+.upload-toast-message {
+  display: flex;
+
+  flex: 1;
+
+  flex-direction: column;
+
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.upload-toast-title {
+  margin: 0;
+
+  font-family: var(--font-heading);
+
+  font-size: var(--text-sm);
+
+  font-weight: var(--weight-bold);
+
+  line-height: var(--leading-normal);
+
+  color: var(--color-navy);
+
+  overflow-wrap: anywhere;
+}
+
+.upload-toast-description {
+  margin: 0;
+
+  font-family: var(--font-body);
+
+  font-size: var(--text-xs);
+
+  font-weight: var(--weight-regular);
+
+  line-height: var(--leading-relaxed);
+
+  color: var(--text-secondary);
+
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   14. Toast Close Button
+   ========================================== */
+
+.upload-toast-close {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 32px;
+
+  height: 32px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: none;
+
+  border-radius: var(--radius-md);
+
+  background: transparent;
+
+  color: #64748b;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.upload-toast-close svg {
+  width: 17px;
+
+  height: 17px;
+
+  stroke-width: 2;
+}
+
+.upload-toast-close:hover {
+  background: #f1f5f9;
+
+  color: var(--color-navy);
+}
+
+.upload-toast-close:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.28);
+
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   15. Toast Countdown Indicator
+   ========================================== */
+
+.upload-toast-progress {
+  position: relative;
+
+  width: 100%;
+
+  height: 4px;
+
+  background: #dcfce7;
+
+  overflow: hidden;
+}
+
+.upload-toast-progress::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(90deg, #16a34a 0%, #22c55e 100%);
+
+  transform-origin: left center;
+}
+
+.upload-toast:not([hidden]) .upload-toast-progress::before {
+  animation: uploadToastCountdown var(--toast-duration) linear forwards;
+}
+
+/* ==========================================
+   16. Toast Entry and Exit Animations
+   ========================================== */
+
+@keyframes uploadToastEnter {
+  from {
+    opacity: 0;
+
+    transform: translateX(36px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateX(0);
+  }
+}
+
+@keyframes uploadToastExit {
+  from {
+    opacity: 1;
+
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+
+    transform: translateX(36px);
+  }
+}
+
+@keyframes uploadToastIconEnter {
+  0% {
+    opacity: 0;
+
+    transform: scale(0.75);
+  }
+
+  65% {
+    opacity: 1;
+
+    transform: scale(1.1);
+  }
+
+  100% {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+}
+
+@keyframes uploadToastCountdown {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.upload-toast:not([hidden]).is-closing {
+  pointer-events: none;
+
+  animation: uploadToastExit 0.25s ease-in both;
+}
+
+/* ==========================================
+   17. Tablet Responsive Design
+   ========================================== */
+
+@media (max-width: 768px) {
+  .delete-modal {
+    width: min(460px, calc(100% - 32px));
+  }
+
+  .delete-modal-container {
+    padding: var(--space-6);
+
+    gap: var(--space-5);
+  }
+
+  .delete-modal-icon {
+    width: 54px;
+
+    height: 54px;
+  }
+
+  .delete-modal-icon svg {
+    width: 25px;
+
+    height: 25px;
+  }
+
+  .upload-toast {
+    top: calc(var(--navbar-height) + 16px);
+
+    right: 16px;
+
+    width: min(370px, calc(100% - 32px));
+  }
+}
+
+/* ==========================================
+   18. Mobile Responsive Design
+   ========================================== */
+
+@media (max-width: 480px) {
+  .delete-modal {
+    width: calc(100% - 28px);
+
+    max-height: calc(100vh - 32px);
+
+    max-height: calc(100dvh - 32px);
+
+    border-radius: var(--radius-xl);
+  }
+
+  .delete-modal-container {
+    padding: var(--space-5);
+
+    gap: var(--space-4);
+  }
+
+  .delete-modal-header {
+    gap: var(--space-3);
+  }
+
+  .delete-modal-icon {
+    width: 50px;
+
+    height: 50px;
+  }
+
+  .delete-modal-icon svg {
+    width: 24px;
+
+    height: 24px;
+  }
+
+  .delete-modal-title {
+    font-size: var(--text-lg);
+  }
+
+  .delete-modal-description {
+    font-size: var(--text-sm);
+  }
+
+  .delete-modal-file {
+    gap: var(--space-3);
+
+    padding: var(--space-3);
+  }
+
+  .delete-modal-file-icon {
+    width: 40px;
+
+    height: 40px;
+  }
+
+  .delete-modal-file-icon svg {
+    width: 21px;
+
+    height: 21px;
+  }
+
+  .delete-modal-file-name {
+    font-size: var(--text-sm);
+  }
+
+  .delete-modal-file-metadata {
+    gap: var(--space-1);
+  }
+
+  .delete-modal-actions {
+    gap: var(--space-2);
+
+    padding-top: var(--space-4);
+  }
+
+  .delete-modal-actions .btn {
+    min-height: 44px;
+
+    padding: 11px 12px;
+  }
+
+  .upload-toast {
+    top: calc(var(--navbar-height) + 12px);
+
+    right: 12px;
+
+    width: calc(100% - 24px);
+
+    border-radius: var(--radius-lg);
+  }
+
+  .upload-toast-content {
+    padding: var(--space-3);
+
+    gap: var(--space-3);
+  }
+
+  .upload-toast-icon {
+    width: 38px;
+
+    height: 38px;
+  }
+
+  .upload-toast-icon svg {
+    width: 20px;
+
+    height: 20px;
+  }
+
+  .upload-toast-title {
+    font-size: var(--text-sm);
+  }
+
+  .upload-toast-description {
+    font-size: var(--text-xs);
+  }
+}
+
+/* ==========================================
+   19. Extra Small Devices
+   ========================================== */
+
+@media (max-width: 360px) {
+  .delete-modal-container {
+    padding: var(--space-4);
+  }
+
+  .delete-modal-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .delete-modal-actions .btn {
+    width: 100%;
+  }
+
+  .delete-modal-file-metadata {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .delete-modal-file-divider {
+    display: none;
+  }
+
+  .upload-toast-content {
+    gap: var(--space-2);
+  }
+
+  .upload-toast-icon {
+    width: 34px;
+
+    height: 34px;
+  }
+}
+
+/* ==========================================
+   20. Touch Device Accessibility
+   ========================================== */
+
+@media (pointer: coarse) {
+  .delete-modal-close,
+  .upload-toast-close {
+    width: 44px;
+
+    height: 44px;
+  }
+
+  .delete-modal-actions .btn {
+    min-height: 48px;
+  }
+}
+
+/* ==========================================
+   21. Reduced Motion Accessibility
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .delete-modal[open],
+  .delete-modal[open]::backdrop,
+  .delete-modal[open].is-closing,
+  .delete-modal[open].is-closing::backdrop,
+  .delete-modal[open] .delete-modal-icon,
+  .upload-toast:not([hidden]),
+  .upload-toast:not([hidden]).is-closing,
+  .upload-toast:not([hidden]) .upload-toast-icon,
+  .upload-toast:not([hidden]) .upload-toast-progress::before {
+    animation: none !important;
+  }
+
+  .delete-modal-close,
+  .delete-modal-cancel,
+  .delete-modal-confirm,
+  .upload-toast-close {
+    transition: none !important;
+
+    transform: none !important;
+  }
+
+  .upload-toast-progress {
+    display: none;
+  }
+}
+
+/* ==========================================
+   22. High Contrast Accessibility
+   ========================================== */
+
+@media (forced-colors: active) {
+  .delete-modal,
+  .delete-modal-file,
+  .upload-toast {
+    border: 1px solid CanvasText;
+  }
+
+  .delete-modal-confirm,
+  .delete-modal-cancel,
+  .delete-modal-close,
+  .upload-toast-close {
+    border: 1px solid ButtonText;
+  }
+
+  .delete-modal::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+
+    backdrop-filter: none;
+  }
+}

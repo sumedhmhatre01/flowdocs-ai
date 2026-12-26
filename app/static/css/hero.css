@@ -1,0 +1,464 @@
+/* ==========================================
+   FlowDocs AI - Hero Section
+   ========================================== */
+
+/* Hero Layout */
+
+.hero-section {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: calc(100vh - var(--navbar-height));
+  min-height: calc(100dvh - var(--navbar-height));
+
+  padding-block: clamp(5rem, 9vw, 8rem);
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f8faff 30%,
+    #eff6ff 65%,
+    #f5f3ff 100%
+  );
+
+  background-size: 180% 180%;
+
+  animation: gradientShift 18s ease infinite;
+}
+
+/* ==========================================
+   Background Decoration
+   ========================================== */
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Subtle Dot Pattern */
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image: radial-gradient(
+    rgba(37, 99, 235, 0.14) 1px,
+    transparent 1px
+  );
+
+  background-size: 26px 26px;
+
+  mask-image: radial-gradient(ellipse at center, transparent 10%, black 90%);
+
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    transparent 10%,
+    black 90%
+  );
+
+  opacity: 0.55;
+}
+
+/* Blue Orb */
+
+.hero-orb-left {
+  width: 420px;
+  height: 420px;
+
+  top: -100px;
+  left: -160px;
+
+  opacity: 0.12;
+}
+
+/* Violet Orb */
+
+.hero-orb-right {
+  width: 480px;
+  height: 480px;
+
+  top: 10%;
+  right: -200px;
+
+  opacity: 0.12;
+}
+
+/* Sky Blue Orb */
+
+.hero-orb-bottom {
+  width: 360px;
+  height: 360px;
+
+  bottom: -180px;
+  left: 35%;
+
+  opacity: 0.1;
+}
+
+/* ==========================================
+   Hero Container
+   ========================================== */
+
+.hero-container {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: 1100px;
+
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* ==========================================
+   Hero Badge
+   ========================================== */
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+
+  max-width: 100%;
+
+  padding: 9px 18px;
+
+  background: rgba(237, 233, 254, 0.85);
+
+  border: 1px solid #ddd6fe;
+  border-radius: var(--radius-full);
+
+  color: #6d28d9;
+
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+
+  margin-bottom: var(--space-8);
+}
+
+.hero-badge svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   Hero Heading
+   ========================================== */
+
+.hero-title {
+  max-width: 100%;
+
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+  font-weight: var(--weight-extrabold);
+
+  line-height: 1.18;
+  letter-spacing: -0.05em;
+
+  color: var(--text-primary);
+
+  margin-bottom: var(--space-6);
+
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* Animated Gradient Text */
+
+.hero-gradient-text {
+  display: block;
+
+  padding-bottom: 0.12em;
+
+  color: var(--color-blue);
+}
+
+@supports (background-clip: text) {
+  .hero-gradient-text {
+    background-image: linear-gradient(
+      100deg,
+      #2563eb 0%,
+      #4f46e5 35%,
+      #7c3aed 65%,
+      #2563eb 100%
+    );
+
+    background-size: 200% auto;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    animation: gradientShift 10s ease infinite;
+  }
+}
+
+/* ==========================================
+   Hero Description
+   ========================================== */
+
+.hero-description {
+  max-width: 740px;
+
+  margin-bottom: var(--space-10);
+
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: var(--weight-regular);
+
+  line-height: 1.85;
+
+  color: #475569;
+
+  text-wrap: pretty;
+}
+
+/* ==========================================
+   Hero Buttons
+   ========================================== */
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: var(--space-4);
+
+  margin-bottom: var(--space-8);
+}
+
+.hero-actions .btn {
+  min-height: 58px;
+  font-size: var(--text-base);
+  padding: 17px 28px;
+}
+
+.hero-actions .btn-primary {
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.22);
+}
+
+.hero-actions .btn-primary:hover {
+  box-shadow: 0 14px 35px rgba(37, 99, 235, 0.3);
+}
+
+.hero-actions .btn-secondary {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.hero-actions .btn-secondary svg {
+  color: var(--color-blue);
+}
+
+/* ==========================================
+   Hero Highlights
+   ========================================== */
+
+.hero-highlights {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  column-gap: var(--space-6);
+  row-gap: var(--space-3);
+
+  color: #475569;
+}
+
+.hero-highlight {
+  display: inline-flex;
+  align-items: center;
+
+  gap: var(--space-2);
+
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.hero-highlight svg {
+  width: 17px;
+  height: 17px;
+
+  color: var(--color-blue);
+
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   Tablet Responsiveness
+   ========================================== */
+
+@media (max-width: 1024px) {
+  .hero-section {
+    padding-block: 80px;
+  }
+
+  .hero-description {
+    max-width: 660px;
+  }
+
+  .hero-orb-left,
+  .hero-orb-right {
+    width: 320px;
+    height: 320px;
+  }
+}
+
+/* ==========================================
+   Mobile Responsiveness
+   ========================================== */
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding-block: 64px;
+    animation: none;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 6.5vw, 3rem);
+    line-height: 1.22;
+    letter-spacing: -0.04em;
+  }
+
+  .hero-badge {
+    font-size: 0.8125rem;
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-description {
+    font-size: var(--text-base);
+    line-height: 1.75;
+
+    margin-bottom: var(--space-8);
+  }
+
+  .hero-actions {
+    gap: var(--space-3);
+  }
+
+  .hero-actions .btn {
+    min-height: 52px;
+    padding: 15px 22px;
+  }
+
+  .hero-highlights {
+    column-gap: var(--space-4);
+  }
+
+  .hero-highlight {
+    font-size: 0.8125rem;
+  }
+
+  .hero-grid {
+    background-size: 22px 22px;
+  }
+}
+
+/* ==========================================
+   Small Mobile Devices
+   ========================================== */
+
+@media (max-width: 540px) {
+  .hero-section {
+    padding-block: 48px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 7.5vw, 2.5rem);
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-badge {
+    padding: 8px 13px;
+    font-size: var(--text-xs);
+  }
+
+  .hero-badge svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 360px;
+
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    font-size: var(--text-sm);
+  }
+
+  .hero-description {
+    font-size: 0.9375rem;
+  }
+
+  .hero-highlights {
+    column-gap: var(--space-3);
+    row-gap: var(--space-3);
+  }
+
+  .hero-highlight {
+    font-size: var(--text-xs);
+  }
+
+  .hero-highlight svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .hero-orb-left {
+    left: -200px;
+  }
+
+  .hero-orb-right {
+    right: -220px;
+  }
+
+  .hero-orb-bottom {
+    display: none;
+  }
+}
+
+/* ==========================================
+   Accessibility
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section,
+  .hero-gradient-text {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .hero-gradient-text {
+    background: none;
+    color: CanvasText;
+  }
+}

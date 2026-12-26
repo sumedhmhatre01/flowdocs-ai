@@ -1,0 +1,100 @@
+<header class="navbar" id="navbar">
+  <div class="container navbar-container">
+    <!-- Brand Logo -->
+
+    <a
+      href="{{ url_for('main.home') }}"
+      class="navbar-brand"
+      aria-label="FlowDocs AI Home"
+    >
+      <img
+        src="{{ url_for('static', filename='images/logo.svg') }}"
+        alt=""
+        width="44"
+        height="44"
+        class="navbar-logo"
+      />
+
+      <span class="brand-text">
+        FlowDocs <span class="gradient-text">AI</span>
+      </span>
+    </a>
+
+    <!-- Mobile Menu Button -->
+
+    <button
+      type="button"
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="navMenu"
+    >
+      <i data-lucide="menu"></i>
+    </button>
+
+    <!-- Navigation Menu -->
+
+    <nav class="nav-menu" id="navMenu" aria-label="Main navigation">
+      <ul class="nav-links">
+        <!-- Home -->
+
+        <li>
+          <a
+            href="{{ url_for('main.home') }}"
+            class="nav-link link-animated {{ 'is-active' if request.endpoint == 'main.home' else '' }}"
+            aria-current="{{ 'page' if request.endpoint == 'main.home' else 'false' }}"
+          >
+            Home
+          </a>
+        </li>
+
+        <!-- Features -->
+
+        <li>
+          <a
+            href="{{ url_for('main.home') }}#features"
+            class="nav-link link-animated"
+          >
+            Features
+          </a>
+        </li>
+
+        <!-- Guide -->
+
+        <li>
+          <a
+            href="{{ url_for('main.guide') }}"
+            class="nav-link link-animated {{ 'is-active' if request.endpoint == 'main.guide' else '' }}"
+            aria-current="{{ 'page' if request.endpoint == 'main.guide' else 'false' }}"
+          >
+            Guide
+          </a>
+        </li>
+
+        <!-- About -->
+
+        <li>
+          <a
+            href="{{ url_for('main.about') }}"
+            class="nav-link link-animated {{ 'is-active' if request.endpoint == 'main.about' else '' }}"
+            aria-current="{{ 'page' if request.endpoint == 'main.about' else 'false' }}"
+          >
+            About
+          </a>
+        </li>
+      </ul>
+
+      <!-- Call to Action -->
+
+      <a
+        href="{{ url_for('main.home') }}#get-started"
+        class="btn btn-primary nav-cta arrow-hover"
+      >
+        Get Started
+
+        <i data-lucide="arrow-right"></i>
+      </a>
+    </nav>
+  </div>
+</header>

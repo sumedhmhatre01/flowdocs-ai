@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Generate professional technical documentation from SAP CPI integration flows using FlowDocs AI."
+    />
+
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
+
+    <title>{% block title %}FlowDocs AI{% endblock %}</title>
+
+    <!-- Favicon -->
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="{{ url_for('static', filename='images/logo.svg') }}"
+    />
+
+    <!-- Global Design System -->
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/variables.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/base.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/components.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/animations.css') }}"
+    />
+
+    <!-- Navigation -->
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/navbar.css') }}"
+    />
+
+    <!-- Footer -->
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/footer.css') }}"
+    />
+
+    <!-- Page Specific Styles -->
+
+    {% block styles %}{% endblock %}
+
+    <!-- GSAP -->
+
+    <script
+      defer
+      src="{{ url_for('static', filename='js/vendor/gsap.min.js') }}"
+    ></script>
+
+    <!-- ScrollTrigger -->
+
+    <script
+      defer
+      src="{{ url_for('static', filename='js/vendor/ScrollTrigger.min.js') }}"
+    ></script>
+
+    <!-- Lucide Icons -->
+
+    <script
+      defer
+      src="{{ url_for('static', filename='js/vendor/lucide.min.js') }}"
+    ></script>
+
+    <!-- Application JavaScript -->
+
+    <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <!-- Navigation JavaScript -->
+
+    <script
+      defer
+      src="{{ url_for('static', filename='js/navbar.js') }}"
+    ></script>
+  </head>
+
+  <body>
+    <!-- Navigation -->
+
+    {% block navbar %} {% include "components/navbar.html" %} {% endblock %}
+
+    <!-- Main Content -->
+
+    <main id="main-content">{% block content %}{% endblock %}</main>
+
+    <!-- Footer -->
+
+    {% block footer %} {% include "components/footer.html" %} {% endblock %}
+
+    <!-- Page Specific Scripts -->
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

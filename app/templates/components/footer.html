@@ -1,0 +1,77 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-layout">
+      <!-- Brand Information -->
+
+      <div class="footer-brand">
+        <a href="{{ url_for('main.home') }}" class="footer-logo">
+          <img
+            src="{{ url_for('static', filename='images/logo.svg') }}"
+            alt=""
+            width="42"
+            height="42"
+          />
+
+          <span>
+            FlowDocs
+            <span class="gradient-text">AI</span>
+          </span>
+        </a>
+
+        <p class="footer-description">
+          AI-powered technical documentation for SAP CPI integration flows.
+          Analyze, generate, customize and export documentation in one place.
+        </p>
+      </div>
+
+      <!-- Product Links -->
+
+      <nav class="footer-column" aria-label="Product">
+        <h3>Product</h3>
+
+        <ul class="footer-links">
+          <li>
+            <a href="{{ url_for('main.home') }}"> Home </a>
+          </li>
+
+          <li>
+            <a href="{{ url_for('main.home') }}#features"> Features </a>
+          </li>
+
+          <li>
+            <a href="{{ url_for('main.home') }}#how-it-works"> How It Works </a>
+          </li>
+
+          <li>
+            <a href="{{ url_for('main.home') }}#security"> Security </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Footer Bottom -->
+
+    <div class="footer-bottom">
+      <p>&copy; {{ current_year }} FlowDocs AI. All rights reserved.</p>
+
+      <button
+        type="button"
+        id="back-to-top"
+        class="back-to-top"
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <i data-lucide="arrow-up"></i>
+      </button>
+    </div>
+
+    <!-- Disclaimer -->
+
+    <p class="footer-disclaimer">
+      FlowDocs AI is an independent application and is not affiliated with,
+      endorsed by, or sponsored by SAP SE.
+    </p>
+  </div>
+</footer>
+
+<script defer src="{{ url_for('static', filename='js/footer.js') }}"></script>

@@ -1,0 +1,616 @@
+{% extends "base.html" %} {% block title %} Privacy & Security — FlowDocs AI {%
+endblock %} {% block styles %}
+
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/privacy.css') }}"
+/>
+
+{% endblock %} {% block content %}
+
+<!-- ======================================
+     Privacy Hero Section
+======================================= -->
+
+<section class="privacy-hero">
+  <div class="container">
+    <div class="privacy-hero-content" data-reveal>
+      <div class="privacy-hero-icon">
+        <i data-lucide="shield-check"></i>
+      </div>
+
+      <h1>
+        Privacy &
+
+        <span class="privacy-gradient"> Security </span>
+      </h1>
+
+      <p>
+        Understanding how FlowDocs AI is designed to protect your integration
+        data through responsible processing, transparency and security.
+      </p>
+
+      <div class="privacy-badge">
+        <i data-lucide="lock-keyhole"></i>
+
+        Privacy by Design
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================
+     Privacy Overview
+======================================= -->
+
+<section class="privacy-overview">
+  <div class="container">
+    <div class="privacy-overview-grid">
+      <article class="privacy-overview-card" data-reveal>
+        <div class="privacy-icon privacy-green">
+          <i data-lucide="database"></i>
+        </div>
+
+        <h3>Temporary Storage</h3>
+
+        <p>
+          Designed for temporary processing without permanent storage of
+          uploaded integration artifacts.
+        </p>
+      </article>
+
+      <article class="privacy-overview-card" data-reveal>
+        <div class="privacy-icon privacy-blue">
+          <i data-lucide="shield"></i>
+        </div>
+
+        <h3>Data Protection</h3>
+
+        <p>
+          Sensitive information is intended to be identified and masked before
+          external AI processing.
+        </p>
+      </article>
+
+      <article class="privacy-overview-card" data-reveal>
+        <div class="privacy-icon privacy-violet">
+          <i data-lucide="user-check"></i>
+        </div>
+
+        <h3>User Control</h3>
+
+        <p>
+          Explicit user consent is planned before information is shared with an
+          external AI service.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================
+     Privacy Information
+======================================= -->
+
+<section class="privacy-main">
+  <div class="container">
+    <div class="privacy-content">
+      <!-- Information We Process -->
+
+      <article class="privacy-card" data-reveal>
+        <div class="privacy-card-heading">
+          <div class="privacy-icon privacy-blue">
+            <i data-lucide="file-archive"></i>
+          </div>
+
+          <h2>Information We Process</h2>
+        </div>
+
+        <p>
+          FlowDocs AI is designed to analyze exported SAP Cloud Integration
+          artifacts for technical documentation generation.
+        </p>
+
+        <p>The intended processing scope includes:</p>
+
+        <ul class="privacy-list">
+          <li>
+            <i data-lucide="check"></i>
+            SAP CPI integration flow ZIP files.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Sender and receiver adapter details.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Integration processing components.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Message mappings and transformations.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Routing conditions and configuration.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Integration scripts and resource metadata.
+          </li>
+        </ul>
+      </article>
+
+      <!-- Storage and Retention -->
+
+      <article class="privacy-card" data-reveal>
+        <div class="privacy-card-heading">
+          <div class="privacy-icon privacy-violet">
+            <i data-lucide="database"></i>
+          </div>
+
+          <h2>Data Storage & Retention</h2>
+        </div>
+
+        <p>
+          FlowDocs AI follows a temporary-processing design. Permanent database
+          storage of uploaded integration artifacts and generated documents is
+          not planned.
+        </p>
+
+        <p>
+          Temporary files are intended to be removed after processing or session
+          expiration.
+        </p>
+
+        <div class="privacy-info-box">
+          <i data-lucide="clock"></i>
+
+          <div>
+            <h3>Temporary Session Duration</h3>
+
+            <p>
+              The configured session expiry is {{ session_expiry }} minutes.
+              File cleanup is a separate application control.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sensitive Information -->
+
+      <article class="privacy-card" data-reveal>
+        <div class="privacy-card-heading">
+          <div class="privacy-icon privacy-green">
+            <i data-lucide="lock-keyhole"></i>
+          </div>
+
+          <h2>Sensitive Data Protection</h2>
+        </div>
+
+        <p>
+          Integration artifacts may contain confidential configuration
+          information. FlowDocs AI is designed to detect and mask sensitive
+          values before external AI processing.
+        </p>
+
+        <div class="sensitive-grid">
+          <div class="sensitive-item">
+            <i data-lucide="key-round"></i>
+
+            API Keys
+          </div>
+
+          <div class="sensitive-item">
+            <i data-lucide="lock"></i>
+
+            Passwords
+          </div>
+
+          <div class="sensitive-item">
+            <i data-lucide="fingerprint"></i>
+
+            Access Tokens
+          </div>
+
+          <div class="sensitive-item">
+            <i data-lucide="shield"></i>
+
+            Client Secrets
+          </div>
+
+          <div class="sensitive-item">
+            <i data-lucide="database"></i>
+
+            Database Credentials
+          </div>
+
+          <div class="sensitive-item">
+            <i data-lucide="file-key"></i>
+
+            Private Keys
+          </div>
+        </div>
+
+        <div class="privacy-warning">
+          <i data-lucide="triangle-alert"></i>
+
+          <p>
+            Remove confidential credentials and sensitive business information
+            before uploading an integration artifact. Automated masking cannot
+            guarantee complete detection.
+          </p>
+        </div>
+      </article>
+
+      <!-- AI Processing -->
+
+      <article class="privacy-card" data-reveal>
+        <div class="privacy-card-heading">
+          <div class="privacy-icon privacy-violet">
+            <i data-lucide="sparkles"></i>
+          </div>
+
+          <h2>AI Data Processing</h2>
+        </div>
+
+        <p>
+          FlowDocs AI is designed to use Google Gemini for AI-assisted technical
+          documentation generation.
+        </p>
+
+        <p>
+          The intended processing workflow separates local artifact analysis
+          from external AI generation.
+        </p>
+
+        <div class="privacy-flow">
+          <div class="privacy-flow-step">
+            <div class="privacy-icon privacy-blue">
+              <i data-lucide="file-archive"></i>
+            </div>
+
+            <span>iFlow ZIP</span>
+          </div>
+
+          <i data-lucide="arrow-right" class="privacy-flow-arrow"></i>
+
+          <div class="privacy-flow-step">
+            <div class="privacy-icon privacy-blue">
+              <i data-lucide="scan-search"></i>
+            </div>
+
+            <span>Analysis</span>
+          </div>
+
+          <i data-lucide="arrow-right" class="privacy-flow-arrow"></i>
+
+          <div class="privacy-flow-step">
+            <div class="privacy-icon privacy-green">
+              <i data-lucide="shield-check"></i>
+            </div>
+
+            <span>Data Masking</span>
+          </div>
+
+          <i data-lucide="arrow-right" class="privacy-flow-arrow"></i>
+
+          <div class="privacy-flow-step">
+            <div class="privacy-icon privacy-orange">
+              <i data-lucide="user-check"></i>
+            </div>
+
+            <span>User Consent</span>
+          </div>
+
+          <i data-lucide="arrow-right" class="privacy-flow-arrow"></i>
+
+          <div class="privacy-flow-step">
+            <div class="privacy-icon privacy-violet">
+              <i data-lucide="sparkles"></i>
+            </div>
+
+            <span>Google Gemini</span>
+          </div>
+        </div>
+
+        <ul class="privacy-list">
+          <li>
+            <i data-lucide="check"></i>
+            Original ZIP files are not intended to be transmitted to the AI
+            provider.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Only relevant, sanitized technical information is intended for AI
+            processing.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            AI-generated documentation should be reviewed for technical
+            accuracy.
+          </li>
+        </ul>
+
+        <p>
+          Information shared with external AI services is subject to the
+          provider's applicable terms, privacy policies and data retention
+          practices.
+        </p>
+      </article>
+
+      <!-- User Consent -->
+
+      <article class="privacy-card" data-reveal>
+        <div class="privacy-card-heading">
+          <div class="privacy-icon privacy-cyan">
+            <i data-lucide="user-check"></i>
+          </div>
+
+          <h2>User Consent</h2>
+        </div>
+
+        <p>
+          FlowDocs AI is designed to require explicit confirmation before
+          sending sanitized integration information to an external AI provider.
+        </p>
+
+        <p>
+          Users should review the information being shared and confirm that they
+          have the necessary authorization.
+        </p>
+      </article>
+
+      <!-- Application Security -->
+
+      <article class="privacy-card" data-reveal>
+        <div class="privacy-card-heading">
+          <div class="privacy-icon privacy-blue">
+            <i data-lucide="shield-check"></i>
+          </div>
+
+          <h2>Application Security</h2>
+        </div>
+
+        <p>
+          The application configuration defines limits intended to reduce unsafe
+          file processing and excessive resource usage.
+        </p>
+
+        <div class="privacy-config-grid">
+          <div class="privacy-config-card">
+            <i data-lucide="upload"></i>
+
+            <strong> {{ max_upload_size }} MB </strong>
+
+            <span>Maximum Upload Size</span>
+          </div>
+
+          <div class="privacy-config-card">
+            <i data-lucide="folder-open"></i>
+
+            <strong> {{ max_extracted_size }} MB </strong>
+
+            <span>Maximum Extracted Size</span>
+          </div>
+
+          <div class="privacy-config-card">
+            <i data-lucide="files"></i>
+
+            <strong> {{ max_archive_entries }} </strong>
+
+            <span>Maximum Archive Entries</span>
+          </div>
+
+          <div class="privacy-config-card">
+            <i data-lucide="timer"></i>
+
+            <strong> {{ session_expiry }} min </strong>
+
+            <span>Session Expiry</span>
+          </div>
+        </div>
+
+        <p>Additional security measures in the application design include:</p>
+
+        <ul class="privacy-list">
+          <li>
+            <i data-lucide="check"></i>
+            ZIP file validation.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Archive path traversal prevention.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Protection against excessive archive decompression.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Secure XML parsing.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Cross-Site Request Forgery protection.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Request rate limiting.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Content Security Policy headers.
+          </li>
+        </ul>
+      </article>
+
+      <!-- Cookies -->
+
+      <article class="privacy-card" data-reveal>
+        <div class="privacy-card-heading">
+          <div class="privacy-icon privacy-orange">
+            <i data-lucide="cookie"></i>
+          </div>
+
+          <h2>Cookies & Sessions</h2>
+        </div>
+
+        <p>
+          FlowDocs AI uses application session cookies to support essential
+          functionality and security features.
+        </p>
+
+        <p>
+          These cookies support session management and request protection.
+          Advertising and behavioral tracking cookies are not part of the
+          application design.
+        </p>
+      </article>
+
+      <!-- Data Deletion -->
+
+      <article class="privacy-card" data-reveal>
+        <div class="privacy-card-heading">
+          <div class="privacy-icon privacy-red">
+            <i data-lucide="trash-2"></i>
+          </div>
+
+          <h2>Data Deletion</h2>
+        </div>
+
+        <p>
+          Temporary file cleanup is designed to remove application-managed
+          information when it is no longer required.
+        </p>
+
+        <ul class="privacy-list">
+          <li>
+            <i data-lucide="check"></i>
+            Uploaded integration ZIP files.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Extracted integration resources.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Temporary analysis results.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Generated documentation files.
+          </li>
+        </ul>
+
+        <p>
+          Application cleanup does not control files downloaded by users or
+          information retained by external service providers.
+        </p>
+      </article>
+
+      <!-- User Responsibilities -->
+
+      <article class="privacy-card" data-reveal>
+        <div class="privacy-card-heading">
+          <div class="privacy-icon privacy-slate">
+            <i data-lucide="scale"></i>
+          </div>
+
+          <h2>User Responsibilities</h2>
+        </div>
+
+        <p>
+          Users are responsible for ensuring that their use of FlowDocs AI
+          complies with applicable organizational policies and confidentiality
+          requirements.
+        </p>
+
+        <ul class="privacy-list">
+          <li>
+            <i data-lucide="check"></i>
+            Upload only authorized integration artifacts.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Remove confidential and personal information before uploading.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Avoid uploading production credentials.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Review AI-generated technical content.
+          </li>
+
+          <li>
+            <i data-lucide="check"></i>
+            Follow organizational data protection policies.
+          </li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================
+     Privacy CTA
+======================================= -->
+
+<section class="privacy-cta-section">
+  <div class="container">
+    <div class="privacy-cta" data-reveal>
+      <div class="privacy-icon privacy-green">
+        <i data-lucide="book-open"></i>
+      </div>
+
+      <h2>
+        Learn More About
+
+        <span class="privacy-gradient"> FlowDocs AI </span>
+      </h2>
+
+      <p>
+        Explore the application workflow, documentation capabilities and
+        technical features.
+      </p>
+
+      <div class="privacy-actions">
+        <a
+          href="{{ url_for('main.guide') }}"
+          class="btn btn-primary arrow-hover"
+        >
+          User Guide
+
+          <i data-lucide="arrow-right"></i>
+        </a>
+
+        <a href="{{ url_for('main.about') }}" class="btn btn-secondary">
+          About FlowDocs AI
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

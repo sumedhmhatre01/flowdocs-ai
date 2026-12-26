@@ -1,0 +1,677 @@
+{% extends "base.html" %} {% block title %} Integration Dashboard | FlowDocs AI
+{% endblock %} {% block styles %}
+
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/dashboard.css') }}"
+/>
+
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/documentation.css') }}"
+/>
+
+{% endblock %} {% block content %}
+
+<section
+  class="dashboard-section"
+  id="integration-dashboard"
+  data-analysis-url="{{ url_for('analysis.get_dashboard_analysis') }}"
+  data-upload-url="{{ url_for('main.home') }}#get-started"
+  aria-labelledby="dashboard-title"
+>
+  <div class="container dashboard-container">
+    <!-- ======================================
+         Dashboard Header
+         ====================================== -->
+
+    <header class="dashboard-header">
+      <div class="dashboard-header-content">
+        <a
+          href="{{ url_for('main.home') }}#get-started"
+          class="dashboard-back-link"
+        >
+          <i data-lucide="arrow-left" aria-hidden="true"></i>
+
+          Back to Upload
+        </a>
+
+        <h1 id="dashboard-title">
+          Integration
+          <span class="gradient-text">Dashboard</span>
+        </h1>
+
+        <p>
+          Explore the integration architecture, components, connections and
+          supporting resources of your SAP CPI export.
+        </p>
+      </div>
+
+      <div class="dashboard-header-actions">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          id="dashboard-refresh-btn"
+        >
+          <i data-lucide="refresh-cw" aria-hidden="true"></i>
+
+          Refresh
+        </button>
+
+        <a
+          href="{{ url_for('main.home') }}#get-started"
+          class="btn btn-primary"
+        >
+          <i data-lucide="upload" aria-hidden="true"></i>
+
+          Upload iFlow
+        </a>
+      </div>
+    </header>
+
+    <!-- ======================================
+         Loading State
+         ====================================== -->
+
+    <div
+      class="dashboard-state dashboard-loading"
+      id="dashboard-loading"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="spinner spinner-lg" aria-hidden="true"></div>
+
+      <h2>Loading Integration Analysis</h2>
+
+      <p>Retrieving your integration information.</p>
+    </div>
+
+    <!-- ======================================
+         Empty State
+         ====================================== -->
+
+    <div class="dashboard-state dashboard-empty" id="dashboard-empty" hidden>
+      <div class="dashboard-state-icon">
+        <i data-lucide="folder-open" aria-hidden="true"></i>
+      </div>
+
+      <h2>No Integration Available</h2>
+
+      <p>
+        Upload an SAP CPI integration package to explore its technical details.
+      </p>
+
+      <a href="{{ url_for('main.home') }}#get-started" class="btn btn-primary">
+        <i data-lucide="cloud-upload" aria-hidden="true"></i>
+
+        Upload Integration
+      </a>
+    </div>
+
+    <!-- ======================================
+         Error State
+         ====================================== -->
+
+    <div
+      class="dashboard-state dashboard-error"
+      id="dashboard-error"
+      role="alert"
+      hidden
+    >
+      <div class="dashboard-state-icon">
+        <i data-lucide="circle-alert" aria-hidden="true"></i>
+      </div>
+
+      <h2>Unable to Load Integration Analysis</h2>
+
+      <p id="dashboard-error-message"></p>
+
+      <button type="button" class="btn btn-primary" id="dashboard-retry-btn">
+        <i data-lucide="refresh-cw" aria-hidden="true"></i>
+
+        Try Again
+      </button>
+    </div>
+
+    <!-- ======================================
+         Main Dashboard Content
+         ====================================== -->
+
+    <div id="dashboard-content" hidden>
+      <!-- ======================================
+           Integration Overview
+           ====================================== -->
+
+      <section
+        class="dashboard-overview"
+        aria-labelledby="dashboard-overview-title"
+      >
+        <div class="dashboard-section-heading">
+          <h2 id="dashboard-overview-title">Integration Overview</h2>
+        </div>
+
+        <dl class="dashboard-statistics-grid">
+          <!-- Integration Flows -->
+
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon stat-blue">
+              <i data-lucide="workflow" aria-hidden="true"></i>
+            </div>
+
+            <dt>Integration Flows</dt>
+
+            <dd data-summary="integration_flows">—</dd>
+          </div>
+
+          <!-- Processes -->
+
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon stat-violet">
+              <i data-lucide="git-branch" aria-hidden="true"></i>
+            </div>
+
+            <dt>Processes</dt>
+
+            <dd data-summary="processes">—</dd>
+          </div>
+
+          <!-- Participants -->
+
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon stat-cyan">
+              <i data-lucide="users" aria-hidden="true"></i>
+            </div>
+
+            <dt>Participants</dt>
+
+            <dd data-summary="participants">—</dd>
+          </div>
+
+          <!-- Adapters -->
+
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon stat-green">
+              <i data-lucide="plug" aria-hidden="true"></i>
+            </div>
+
+            <dt>Adapters</dt>
+
+            <dd data-summary="adapters">—</dd>
+          </div>
+
+          <!-- Components -->
+
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon stat-orange">
+              <i data-lucide="boxes" aria-hidden="true"></i>
+            </div>
+
+            <dt>Components</dt>
+
+            <dd data-summary="components">—</dd>
+          </div>
+
+          <!-- Subprocesses -->
+
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon stat-violet">
+              <i data-lucide="network" aria-hidden="true"></i>
+            </div>
+
+            <dt>Subprocesses</dt>
+
+            <dd data-summary="subprocesses">—</dd>
+          </div>
+
+          <!-- Resources -->
+
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon stat-blue">
+              <i data-lucide="files" aria-hidden="true"></i>
+            </div>
+
+            <dt>Resources</dt>
+
+            <dd data-summary="resources">—</dd>
+          </div>
+
+          <!-- Warnings -->
+
+          <div class="dashboard-stat-card">
+            <div class="dashboard-stat-icon stat-orange">
+              <i data-lucide="triangle-alert" aria-hidden="true"></i>
+            </div>
+
+            <dt>Warnings</dt>
+
+            <dd data-summary="warning_count">—</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ======================================
+           Technical Documentation Generation
+           ====================================== -->
+
+      {% include "components/documentation_panel.html" %}
+
+      <!-- ======================================
+           Integration Workspace
+           ====================================== -->
+
+      <div class="dashboard-workspace">
+        <!-- ======================================
+             Integration Flow Sidebar
+             ====================================== -->
+
+        <aside
+          class="dashboard-sidebar"
+          aria-labelledby="dashboard-flows-title"
+        >
+          <div class="dashboard-sidebar-header">
+            <i data-lucide="workflow" aria-hidden="true"></i>
+
+            <h2 id="dashboard-flows-title">Integration Flows</h2>
+
+            <span class="dashboard-count" id="dashboard-flow-count"> — </span>
+          </div>
+
+          <!-- Integration Flow Search -->
+
+          <div class="dashboard-search">
+            <i data-lucide="search" aria-hidden="true"></i>
+
+            <input
+              type="search"
+              id="dashboard-flow-search"
+              placeholder="Search iFlows..."
+              aria-label="Search integration flows"
+              autocomplete="off"
+            />
+          </div>
+
+          <!-- Integration Flow List -->
+
+          <nav
+            class="dashboard-flow-list"
+            id="dashboard-flow-list"
+            aria-label="Available integration flows"
+          ></nav>
+
+          <p
+            class="dashboard-filter-empty"
+            id="dashboard-flow-search-empty"
+            hidden
+          >
+            No matching integration flows.
+          </p>
+        </aside>
+
+        <!-- ======================================
+             Selected Integration Details
+             ====================================== -->
+
+        <div class="dashboard-detail" id="dashboard-detail">
+          <!-- ======================================
+               Selected Integration Header
+               ====================================== -->
+
+          <header class="dashboard-flow-header">
+            <div class="dashboard-flow-icon">
+              <i data-lucide="workflow" aria-hidden="true"></i>
+            </div>
+
+            <div class="dashboard-flow-heading">
+              <h2 id="selected-flow-name">—</h2>
+
+              <div class="dashboard-flow-metadata">
+                <span id="selected-flow-file">—</span>
+
+                <span id="selected-flow-version">—</span>
+              </div>
+            </div>
+          </header>
+
+          <!-- ======================================
+               Dashboard Navigation Tabs
+               ====================================== -->
+
+          <div
+            class="dashboard-tabs"
+            role="tablist"
+            aria-label="Integration details"
+          >
+            {% set dashboard_tabs = [ ("overview", "layout-dashboard",
+            "Overview"), ("adapters", "plug", "Adapters"), ("components",
+            "boxes", "Components"), ("graph", "network", "Execution Graph"),
+            ("resources", "files", "Resources"), ("parameters",
+            "sliders-horizontal", "Parameters"), ("warnings", "triangle-alert",
+            "Warnings") ] %} {% for tab_id, tab_icon, tab_label in
+            dashboard_tabs %}
+
+            <button
+              type="button"
+              class="dashboard-tab{% if loop.first %} is-active{% endif %}"
+              id="dashboard-tab-{{ tab_id }}"
+              role="tab"
+              aria-selected="{{ 'true' if loop.first else 'false' }}"
+              aria-controls="dashboard-panel-{{ tab_id }}"
+              tabindex="{{ '0' if loop.first else '-1' }}"
+              data-dashboard-tab="{{ tab_id }}"
+            >
+              <i data-lucide="{{ tab_icon }}" aria-hidden="true"></i>
+
+              {{ tab_label }}
+            </button>
+
+            {% endfor %}
+          </div>
+
+          <!-- ======================================
+               Overview Panel
+               ====================================== -->
+
+          <section
+            class="dashboard-panel"
+            id="dashboard-panel-overview"
+            role="tabpanel"
+            aria-labelledby="dashboard-tab-overview"
+            tabindex="0"
+          >
+            <h3>Flow Statistics</h3>
+
+            <dl
+              class="dashboard-flow-statistics"
+              id="dashboard-flow-statistics"
+            ></dl>
+
+            <!-- Participants -->
+
+            <div class="dashboard-panel-section">
+              <h3>Participants</h3>
+
+              <div
+                class="dashboard-participant-list"
+                id="dashboard-participants"
+              ></div>
+            </div>
+
+            <!-- Integration Processes -->
+
+            <div class="dashboard-panel-section">
+              <h3>Integration Processes</h3>
+
+              <div
+                class="dashboard-process-list"
+                id="dashboard-processes"
+              ></div>
+            </div>
+          </section>
+
+          <!-- ======================================
+               Adapters Panel
+               ====================================== -->
+
+          <section
+            class="dashboard-panel"
+            id="dashboard-panel-adapters"
+            role="tabpanel"
+            aria-labelledby="dashboard-tab-adapters"
+            tabindex="0"
+            hidden
+          >
+            <h3>Integration Adapters</h3>
+
+            <div class="dashboard-adapter-grid" id="dashboard-adapters"></div>
+          </section>
+
+          <!-- ======================================
+               Components Panel
+               ====================================== -->
+
+          <section
+            class="dashboard-panel"
+            id="dashboard-panel-components"
+            role="tabpanel"
+            aria-labelledby="dashboard-tab-components"
+            tabindex="0"
+            hidden
+          >
+            <div class="dashboard-panel-heading">
+              <h3>Integration Components</h3>
+
+              <div class="dashboard-search">
+                <i data-lucide="search" aria-hidden="true"></i>
+
+                <input
+                  type="search"
+                  id="dashboard-component-search"
+                  placeholder="Search components..."
+                  aria-label="Search integration components"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <div class="dashboard-table-wrapper">
+              <table class="dashboard-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Component</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Process</th>
+                  </tr>
+                </thead>
+
+                <tbody id="dashboard-component-table"></tbody>
+              </table>
+            </div>
+
+            <p
+              class="dashboard-filter-empty"
+              id="dashboard-component-empty"
+              hidden
+            >
+              No matching components.
+            </p>
+          </section>
+
+          <!-- ======================================
+               Execution Graph Panel
+               ====================================== -->
+
+          <section
+            class="dashboard-panel"
+            id="dashboard-panel-graph"
+            role="tabpanel"
+            aria-labelledby="dashboard-tab-graph"
+            tabindex="0"
+            hidden
+          >
+            <h3>Integration Execution Graph</h3>
+
+            <p class="dashboard-panel-description">
+              Structural connections between integration components based on the
+              exported iFlow.
+            </p>
+
+            <div
+              class="dashboard-graph-statistics"
+              id="dashboard-graph-statistics"
+            ></div>
+
+            <div
+              class="dashboard-graph-viewport"
+              id="dashboard-graph-viewport"
+              aria-label="Integration flow visualization"
+            ></div>
+
+            <!-- Flow Connections -->
+
+            <div class="dashboard-panel-section">
+              <h3>Flow Connections</h3>
+
+              <div class="dashboard-table-wrapper">
+                <table class="dashboard-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Source</th>
+                      <th scope="col">Target</th>
+                      <th scope="col">Connection Type</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="dashboard-connection-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ======================================
+               Resources Panel
+               ====================================== -->
+
+          <section
+            class="dashboard-panel"
+            id="dashboard-panel-resources"
+            role="tabpanel"
+            aria-labelledby="dashboard-tab-resources"
+            tabindex="0"
+            hidden
+          >
+            <h3>Supporting Resources</h3>
+
+            <div class="dashboard-table-wrapper">
+              <table class="dashboard-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File Name</th>
+                    <th scope="col">Resource Type</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">References</th>
+                  </tr>
+                </thead>
+
+                <tbody id="dashboard-resource-table"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ======================================
+               Externalized Parameters Panel
+               ====================================== -->
+
+          <section
+            class="dashboard-panel"
+            id="dashboard-panel-parameters"
+            role="tabpanel"
+            aria-labelledby="dashboard-tab-parameters"
+            tabindex="0"
+            hidden
+          >
+            <h3>Externalized Parameters</h3>
+
+            <div class="dashboard-table-wrapper">
+              <table class="dashboard-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Parameter</th>
+                    <th scope="col">Data Type</th>
+                    <th scope="col">Configured</th>
+                    <th scope="col">Default Available</th>
+                    <th scope="col">Sensitive</th>
+                  </tr>
+                </thead>
+
+                <tbody id="dashboard-parameter-table"></tbody>
+              </table>
+            </div>
+
+            <!-- Parameter Security Information -->
+
+            <div class="dashboard-security-note">
+              <i data-lucide="shield-check" aria-hidden="true"></i>
+
+              <p>
+                Configured parameter values are not displayed to protect
+                sensitive integration information.
+              </p>
+            </div>
+          </section>
+
+          <!-- ======================================
+               Warnings Panel
+               ====================================== -->
+
+          <section
+            class="dashboard-panel"
+            id="dashboard-panel-warnings"
+            role="tabpanel"
+            aria-labelledby="dashboard-tab-warnings"
+            tabindex="0"
+            hidden
+          >
+            <h3>Analysis Warnings</h3>
+
+            <div class="dashboard-warning-list" id="dashboard-warnings"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ======================================
+           Temporary Workspace Information
+           ====================================== -->
+
+      <div class="dashboard-security-note">
+        <i data-lucide="lock-keyhole" aria-hidden="true"></i>
+
+        <p>
+          Your integration analysis and generated documentation are stored
+          temporarily and are available only during your active workspace
+          session.
+        </p>
+      </div>
+    </div>
+
+    <!-- ======================================
+         Screen Reader Announcements
+         ====================================== -->
+
+    <div
+      class="dashboard-sr-only"
+      id="dashboard-announcement"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <!-- ======================================
+         JavaScript Requirement
+         ====================================== -->
+
+    <noscript>
+      <div class="alert alert-warning">
+        Please enable JavaScript to view your integration dashboard and generate
+        technical documentation.
+      </div>
+    </noscript>
+  </div>
+</section>
+
+{% endblock %} {% block scripts %}
+
+<!-- Integration Dashboard -->
+
+<script
+  defer
+  src="{{ url_for('static', filename='js/dashboard.js') }}"
+></script>
+
+<!-- Documentation Generation -->
+
+<script
+  defer
+  src="{{ url_for('static', filename='js/documentation.js') }}"
+></script>
+
+{% endblock %}

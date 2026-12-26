@@ -1,0 +1,547 @@
+{% extends "base.html" %} {% block title %} User Guide — FlowDocs AI {% endblock
+%} {% block styles %}
+
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/guide.css') }}"
+/>
+
+{% endblock %} {% block content %}
+
+<!-- ======================================
+     Guide Hero Section
+======================================= -->
+
+<section class="guide-hero">
+  <div class="container">
+    <div class="guide-hero-content" data-reveal>
+      <div class="guide-hero-icon">
+        <i data-lucide="book-open"></i>
+      </div>
+
+      <h1>
+        FlowDocs AI
+
+        <span class="gradient-text"> User Guide </span>
+      </h1>
+
+      <p>
+        Everything you need to know about transforming SAP CPI integration flows
+        into professional technical documentation.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================
+     Guide Main Layout
+======================================= -->
+
+<section class="guide-main">
+  <div class="container">
+    <div class="guide-layout">
+      <!-- Sidebar Navigation -->
+
+      <aside class="guide-sidebar">
+        <nav class="guide-navigation" aria-label="User guide contents">
+          <h2>On this page</h2>
+
+          <ul>
+            <li>
+              <a href="#getting-started"> Getting Started </a>
+            </li>
+
+            <li>
+              <a href="#export-iflow"> Exporting an iFlow </a>
+            </li>
+
+            <li>
+              <a href="#upload-zip"> Uploading ZIP </a>
+            </li>
+
+            <li>
+              <a href="#analysis"> Integration Analysis </a>
+            </li>
+
+            <li>
+              <a href="#ai-generation"> AI Generation </a>
+            </li>
+
+            <li>
+              <a href="#customization"> Customization </a>
+            </li>
+
+            <li>
+              <a href="#export-options"> Export Options </a>
+            </li>
+
+            <li>
+              <a href="#troubleshooting"> Troubleshooting </a>
+            </li>
+
+            <li>
+              <a href="#faqs"> FAQs </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Guide Content -->
+
+      <div class="guide-content">
+        <!-- Getting Started -->
+
+        <section class="guide-section" id="getting-started">
+          <div class="guide-heading">
+            <div class="guide-icon">
+              <i data-lucide="rocket"></i>
+            </div>
+
+            <h2>Getting Started</h2>
+          </div>
+
+          <p>
+            FlowDocs AI is designed to simplify technical documentation for SAP
+            Cloud Integration developers by analyzing exported integration flow
+            artifacts.
+          </p>
+
+          <h3>Application Requirements</h3>
+
+          <div class="guide-requirements">
+            <div class="requirement-card">
+              <i data-lucide="file-archive"></i>
+
+              <strong>ZIP</strong>
+
+              <span>Supported format</span>
+            </div>
+
+            <div class="requirement-card">
+              <i data-lucide="hard-drive"></i>
+
+              <strong> {{ max_upload_size }} MB </strong>
+
+              <span>Upload limit</span>
+            </div>
+
+            <div class="requirement-card">
+              <i data-lucide="clock"></i>
+
+              <strong> {{ session_expiry }} min </strong>
+
+              <span>Configured session expiry</span>
+            </div>
+          </div>
+
+          <h3>Before You Begin</h3>
+
+          <ul>
+            <li>Have access to SAP Integration Suite.</li>
+
+            <li>Prepare an exported integration flow ZIP file.</li>
+
+            <li>
+              Ensure you have permission to process the integration artifact.
+            </li>
+
+            <li>Remove confidential information wherever possible.</li>
+          </ul>
+        </section>
+
+        <!-- Export iFlow -->
+
+        <section class="guide-section" id="export-iflow">
+          <div class="guide-heading">
+            <div class="guide-icon">
+              <i data-lucide="download"></i>
+            </div>
+
+            <h2>Exporting an iFlow</h2>
+          </div>
+
+          <p>
+            Export your integration flow from SAP Integration Suite before
+            generating documentation.
+          </p>
+
+          <ol class="guide-steps">
+            <li>Sign in to SAP Integration Suite.</li>
+
+            <li>
+              Open the Design section and navigate to Integrations and APIs.
+            </li>
+
+            <li>Open the required integration package.</li>
+
+            <li>Locate the integration flow in the Artifacts tab.</li>
+
+            <li>Open the available actions menu and select Download.</li>
+
+            <li>Save the exported integration flow ZIP file.</li>
+          </ol>
+
+          <div class="guide-tip">
+            <i data-lucide="lightbulb"></i>
+
+            <p>
+              <strong>Tip:</strong>
+              Use an individual integration flow export rather than an entire
+              integration package. Menu labels may vary by SAP tenant and
+              interface version.
+            </p>
+          </div>
+        </section>
+
+        <!-- Upload ZIP -->
+
+        <section class="guide-section" id="upload-zip">
+          <div class="guide-heading">
+            <div class="guide-icon">
+              <i data-lucide="upload-cloud"></i>
+            </div>
+
+            <h2>Uploading ZIP</h2>
+          </div>
+
+          <p>
+            The planned upload interface will accept exported SAP CPI
+            integration flow ZIP files.
+          </p>
+
+          <ol class="guide-steps">
+            <li>Select Generate Documentation from the homepage.</li>
+
+            <li>Browse for or drag and drop the exported ZIP file.</li>
+
+            <li>Confirm the selected file details.</li>
+
+            <li>Proceed with file validation and integration analysis.</li>
+          </ol>
+
+          <div class="guide-notice">
+            <i data-lucide="info"></i>
+
+            <p>
+              The configured upload limit is {{ max_upload_size }} MB. Do not
+              manually modify the exported ZIP structure.
+            </p>
+          </div>
+        </section>
+
+        <!-- Integration Analysis -->
+
+        <section class="guide-section" id="analysis">
+          <div class="guide-heading">
+            <div class="guide-icon">
+              <i data-lucide="scan-search"></i>
+            </div>
+
+            <h2>Integration Analysis</h2>
+          </div>
+
+          <p>
+            The analysis engine is planned to inspect integration artifacts and
+            extract available technical information.
+          </p>
+
+          <h3>Information to be analyzed</h3>
+
+          <ul>
+            <li>Integration flow name and metadata</li>
+
+            <li>Sender and receiver adapters</li>
+
+            <li>Content Modifiers</li>
+
+            <li>Routers and routing conditions</li>
+
+            <li>Message mappings</li>
+
+            <li>Groovy and JavaScript resources</li>
+
+            <li>Request Reply and processing steps</li>
+
+            <li>Exception subprocesses</li>
+
+            <li>Externalized parameters</li>
+
+            <li>Integration component relationships</li>
+          </ul>
+
+          <p>
+            Available information will depend on the contents and structure of
+            the uploaded integration artifact.
+          </p>
+        </section>
+
+        <!-- AI Generation -->
+
+        <section class="guide-section" id="ai-generation">
+          <div class="guide-heading">
+            <div class="guide-icon">
+              <i data-lucide="sparkles"></i>
+            </div>
+
+            <h2>AI Documentation Generation</h2>
+          </div>
+
+          <p>
+            FlowDocs AI is designed to use Google Gemini to generate technical
+            documentation from structured and sanitized integration information.
+          </p>
+
+          <ol class="guide-steps">
+            <li>Review the extracted integration information.</li>
+
+            <li>Check the sanitized data for confidential information.</li>
+
+            <li>Provide explicit consent for external AI processing.</li>
+
+            <li>Generate technical documentation.</li>
+
+            <li>Review the generated content for technical accuracy.</li>
+          </ol>
+
+          <div class="guide-tip">
+            <i data-lucide="shield-check"></i>
+
+            <p>
+              <strong>Privacy:</strong>
+              The intended design sends sanitized structured information to the
+              AI service, not the original ZIP file.
+            </p>
+          </div>
+        </section>
+
+        <!-- Customization -->
+
+        <section class="guide-section" id="customization">
+          <div class="guide-heading">
+            <div class="guide-icon">
+              <i data-lucide="sliders-horizontal"></i>
+            </div>
+
+            <h2>Documentation Customization</h2>
+          </div>
+
+          <p>
+            Planned customization functionality will allow you to adapt
+            generated documentation to your requirements.
+          </p>
+
+          <ul>
+            <li>Select documentation sections.</li>
+
+            <li>Customize documentation preferences.</li>
+
+            <li>Preview generated documentation.</li>
+
+            <li>Edit individual sections.</li>
+
+            <li>Regenerate selected sections.</li>
+
+            <li>Review architecture diagrams.</li>
+          </ul>
+        </section>
+
+        <!-- Export Options -->
+
+        <section class="guide-section" id="export-options">
+          <div class="guide-heading">
+            <div class="guide-icon">
+              <i data-lucide="files"></i>
+            </div>
+
+            <h2>Export Options</h2>
+          </div>
+
+          <p>
+            The following export formats are planned for generated
+            documentation.
+          </p>
+
+          <div class="guide-formats">
+            <div class="format-card format-pdf">
+              <i data-lucide="file-text"></i>
+
+              <h3>PDF</h3>
+
+              <p>Formatted documentation for sharing and printing.</p>
+            </div>
+
+            <div class="format-card format-docx">
+              <i data-lucide="file-type"></i>
+
+              <h3>DOCX</h3>
+
+              <p>Editable Microsoft Word documentation.</p>
+            </div>
+
+            <div class="format-card format-md">
+              <i data-lucide="file-code-2"></i>
+
+              <h3>Markdown</h3>
+
+              <p>Developer-friendly documentation for repositories.</p>
+            </div>
+
+            <div class="format-card format-zip">
+              <i data-lucide="file-archive"></i>
+
+              <h3>ZIP</h3>
+
+              <p>All generated documentation formats together.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Troubleshooting -->
+
+        <section class="guide-section" id="troubleshooting">
+          <div class="guide-heading">
+            <div class="guide-icon">
+              <i data-lucide="wrench"></i>
+            </div>
+
+            <h2>Troubleshooting</h2>
+          </div>
+
+          <div class="guide-table-wrapper">
+            <table class="guide-table">
+              <thead>
+                <tr>
+                  <th>Issue</th>
+                  <th>Suggested Solution</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>Invalid ZIP file</td>
+
+                  <td>
+                    Download the integration flow again from SAP Integration
+                    Suite.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>File size exceeded</td>
+
+                  <td>
+                    Ensure the ZIP file does not exceed {{ max_upload_size }}
+                    MB.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Missing iFlow definition</td>
+
+                  <td>
+                    Verify that the uploaded file is an individual integration
+                    flow export.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>AI generation unavailable</td>
+
+                  <td>
+                    Check service availability, configuration and request
+                    limits.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Session expired</td>
+
+                  <td>Start a new session and upload the artifact again.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Frequently Asked Questions -->
+
+        <section class="guide-section" id="faqs">
+          <div class="guide-heading">
+            <div class="guide-icon">
+              <i data-lucide="circle-help"></i>
+            </div>
+
+            <h2>Frequently Asked Questions</h2>
+          </div>
+
+          <div class="guide-faq">
+            <details>
+              <summary>Which file format is supported?</summary>
+
+              <p>
+                The application is designed for individual exported SAP CPI
+                integration flow ZIP files.
+              </p>
+            </details>
+
+            <details>
+              <summary>Do I need to create an account?</summary>
+
+              <p>
+                FlowDocs AI is designed to work without account registration.
+              </p>
+            </details>
+
+            <details>
+              <summary>
+                Will my integration files be stored permanently?
+              </summary>
+
+              <p>
+                Permanent application storage is not planned. The configured
+                temporary session expiry is {{ session_expiry }} minutes.
+                External AI processing is subject to the provider's data
+                policies.
+              </p>
+            </details>
+
+            <details>
+              <summary>Will uploaded scripts be executed?</summary>
+
+              <p>
+                The planned parser will inspect scripts as text without
+                executing uploaded code.
+              </p>
+            </details>
+
+            <details>
+              <summary>Can I edit generated documentation?</summary>
+
+              <p>
+                Editing and individual section regeneration are planned before
+                final export.
+              </p>
+            </details>
+
+            <details>
+              <summary>Is AI-generated documentation always accurate?</summary>
+
+              <p>
+                No. Always verify generated explanations, configurations and
+                diagrams against the original integration flow.
+              </p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %} {% block scripts %}
+
+<!-- User Guide Navigation -->
+
+<script defer src="{{ url_for('static', filename='js/guide.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,135 @@
+# ==========================================
+# Python Virtual Environments
+# ==========================================
+
+venv/
+.venv/
+env/
+ENV/
+
+# ==========================================
+# Environment Variables and Secrets
+# ==========================================
+
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+credentials.json
+service-account*.json
+secrets/
+
+# ==========================================
+# Python Cache
+# ==========================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==========================================
+# Flask Runtime
+# ==========================================
+
+instance/
+.webassets-cache/
+flask_session/
+
+# ==========================================
+# Temporary Files and Workspaces
+# ==========================================
+
+temp/
+tmp/
+uploads/
+outputs/
+downloads/
+generated/
+generated_docs/
+workspaces/
+flowdocs-ai-*/
+
+*.tmp
+*.temp
+
+# ==========================================
+# Confidential SAP CPI Artifacts
+# ==========================================
+
+samples/real_iflows/
+samples/private/
+
+*.zip
+*.iflw
+*.groovy
+*.mmap
+*.properties
+*.prop
+*.wsdl
+*.xsd
+*.xslt
+*.xsl
+*.jar
+
+# ==========================================
+# Generated Documents
+# ==========================================
+
+*.pdf
+*.docx
+*.doc
+
+# ==========================================
+# Logs
+# ==========================================
+
+logs/
+*.log
+
+# ==========================================
+# Testing and Coverage
+# ==========================================
+
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# ==========================================
+# Python Build Files
+# ==========================================
+
+build/
+dist/
+*.egg-info/
+*.egg
+
+# ==========================================
+# IDE Configuration
+# ==========================================
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==========================================
+# Operating System Files
+# ==========================================
+
+.DS_Store
+Thumbs.db
+Desktop.ini

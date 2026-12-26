@@ -1,0 +1,91 @@
+{% extends "base.html" %} {% block title %} FlowDocs AI — SAP CPI Technical
+Documentation Generator {% endblock %} {% block styles %}
+
+<!-- Hero Section -->
+
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/hero.css') }}"
+/>
+
+<!-- Workflow Illustration -->
+
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/workflow.css') }}"
+/>
+
+<!-- Features Section -->
+
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/features.css') }}"
+/>
+
+<!-- How It Works -->
+
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/how_it_works.css') }}"
+/>
+
+<!-- Security and Privacy -->
+
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/security.css') }}"
+/>
+
+<!-- SAP CPI Upload Section -->
+
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/upload.css') }}"
+/>
+
+{% endblock %} {% block content %}
+
+<!-- Hero Section -->
+
+{% include "components/hero.html" %}
+
+<!-- Animated Workflow Illustration -->
+
+{% include "components/workflow.html" %}
+
+<!-- Features Section -->
+
+{% include "components/features.html" %}
+
+<!-- How It Works Section -->
+
+{% include "components/how_it_works.html" %}
+
+<!-- Security and Privacy -->
+
+{% include "components/security.html" %}
+
+<!-- SAP CPI Upload Section -->
+
+{% include "components/upload.html" %} {% endblock %} {% block scripts %}
+
+<!-- Workflow Animations -->
+
+<script defer src="{{ url_for('static', filename='js/workflow.js') }}"></script>
+
+<!-- Feature Animations -->
+
+<script defer src="{{ url_for('static', filename='js/features.js') }}"></script>
+
+<!-- How It Works Animations -->
+
+<script
+  defer
+  src="{{ url_for('static', filename='js/how_it_works.js') }}"
+></script>
+
+<!-- SAP CPI Upload Controller -->
+
+<script defer src="{{ url_for('static', filename='js/upload.js') }}"></script>
+
+{% endblock %}
