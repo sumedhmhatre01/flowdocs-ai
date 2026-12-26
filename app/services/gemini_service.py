@@ -16,6 +16,8 @@ import ssl
 import time
 from typing import Any, Mapping
 
+from pydantic import ValidationError
+
 from app.models.documentation import (
     AIDocumentationResponse,
 )
@@ -29,6 +31,7 @@ from app.services.ai_sanitization_service import (
 )
 
 from app.services.prompt_builder_service import (
+    PreparedAIPrompt,
     PromptBuilderService,
     PromptBuilderError,
 )
@@ -106,6 +109,8 @@ class GeminiService:
 
     MAX_RETRY_DELAY_SECONDS = 10
 
+    DEFAULT_MAX_BATCHES = 10
+
     RETRYABLE_STATUS_CODES = frozenset(
         {
             429,
@@ -138,6 +143,11 @@ class GeminiService:
         self.max_input_tokens = config["GEMINI_MAX_INPUT_TOKENS"]
 
         self.max_output_tokens = config["GEMINI_MAX_OUTPUT_TOKENS"]
+
+        self.max_batches = config.get(
+            "GEMINI_MAX_BATCHES",
+            self.DEFAULT_MAX_BATCHES,
+        )
 
         self.sanitization_service = AISanitizationService()
 
@@ -201,6 +211,13 @@ class GeminiService:
             ),
         }
 
+        if type(self.max_batches) is not int or not 1 <= self.max_batches <= 500:
+
+            raise GeminiServiceError(
+                "Invalid Gemini batch limit configuration.",
+                code="INVALID_GEMINI_CONFIGURATION",
+            )
+
         for name, (value, minimum) in settings.items():
 
             if type(value) is not int or value < minimum:
@@ -239,25 +256,83 @@ class GeminiService:
                 code="AI_CONSENT_REQUIRED",
             )
 
-        # ======================================
-        # Prepare Sanitized Integration Data
-        # ======================================
+        # Prepare and validate every batch before sending any data.
+        if isinstance(flows, tuple) and len(flows) > self.max_batches:
+
+            raise GeminiServiceError(
+                f"This package contains more than {self.max_batches} "
+                "integration flows, the configured documentation limit.",
+                code="AI_INPUT_PREPARATION_FAILED",
+            )
 
         try:
 
-            sanitized_input = self.sanitization_service.prepare(flows)
+            batches = self.sanitization_service.prepare_batches(
+                flows,
+                max_batches=self.max_batches,
+            )
 
-            prompt = self.prompt_builder.build_prompt(sanitized_input)
+            prepared = tuple(
+                (batch, self.prompt_builder.build_prompt(batch))
+                for batch in batches
+            )
 
         except (
             AISanitizationError,
             PromptBuilderError,
         ) as exc:
 
+            logger.warning(
+                "AI input preparation failed. Type: %s. Reason: %s.",
+                type(exc).__name__,
+                str(exc),
+            )
+
             raise GeminiServiceError(
                 "Unable to prepare integration data for AI generation.",
                 code="AI_INPUT_PREPARATION_FAILED",
             ) from exc
+
+        logger.info(
+            "AI documentation batch processing started. Batches: %d.",
+            len(prepared),
+        )
+
+        results: list[GeminiDocumentationResult] = []
+
+        for index, (batch, prompt) in enumerate(prepared, start=1):
+
+            logger.info(
+                "Processing AI documentation batch %d of %d.",
+                index,
+                len(prepared),
+            )
+
+            # Fail the entire operation if any batch fails.
+            # The route stores documentation only after this method returns.
+
+            results.append(
+                self._generate_batch(
+                    sanitized_input=batch,
+                    prompt=prompt,
+                )
+            )
+
+        if len(results) == 1:
+            return results[0]
+
+        return self._merge_batch_results(tuple(results))
+
+    # ======================================
+    # Generate One Documentation Batch
+    # ======================================
+
+    def _generate_batch(
+        self,
+        *,
+        sanitized_input: SanitizedAIInput,
+        prompt: PreparedAIPrompt,
+    ) -> GeminiDocumentationResult:
 
         # ======================================
         # Prepare Gemini Request
@@ -338,6 +413,127 @@ class GeminiService:
         return GeminiDocumentationResult(
             documentation=documentation,
             sanitized_input=sanitized_input,
+            usage=usage,
+            model=self.model,
+        )
+
+    # ======================================
+    # Merge Validated Documentation Batches
+    # ======================================
+
+    def _merge_batch_results(
+        self,
+        results: tuple[GeminiDocumentationResult, ...],
+    ) -> GeminiDocumentationResult:
+        """
+        Combine validated results into the existing storage format.
+
+        The combined sanitized payload is local metadata only.
+        It is never submitted to Gemini as a single request.
+        """
+
+        sanitized_flows = []
+        documentation_flows = []
+        private_mapping: dict[str, dict[str, str]] = {}
+        schema_version = results[0].documentation.schema_version
+
+        for result in results:
+
+            if result.documentation.schema_version != schema_version:
+
+                raise GeminiServiceError(
+                    "Documentation batch schema mismatch.",
+                    code="INVALID_AI_DOCUMENTATION",
+                )
+
+            payload = result.sanitized_input.to_payload()
+            sanitized_flows.extend(payload["integration_flows"])
+            documentation_flows.extend(
+                result.documentation.integration_flows
+            )
+
+            for flow_id, mapping in (
+                result.sanitized_input.private_alias_mapping.items()
+            ):
+
+                if flow_id in private_mapping:
+
+                    raise GeminiServiceError(
+                        "Duplicate documentation batch identifier.",
+                        code="INVALID_AI_DOCUMENTATION",
+                    )
+
+                private_mapping[flow_id] = dict(mapping)
+
+        expected_ids = [flow["flow_id"] for flow in sanitized_flows]
+        received_ids = [flow.flow_id for flow in documentation_flows]
+
+        if (
+            len(expected_ids) != len(set(expected_ids))
+            or received_ids != expected_ids
+            or set(expected_ids) != set(private_mapping)
+        ):
+
+            raise GeminiServiceError(
+                "Combined documentation flow identifiers do not match.",
+                code="INVALID_AI_DOCUMENTATION",
+            )
+
+        try:
+
+            documentation = AIDocumentationResponse(
+                schema_version=schema_version,
+                integration_flows=tuple(documentation_flows),
+            )
+
+        except ValidationError as exc:
+
+            raise GeminiServiceError(
+                "Combined documentation failed structured validation.",
+                code="INVALID_AI_DOCUMENTATION",
+            ) from exc
+
+        payload_json = json.dumps(
+            {
+                "schema_version": self.sanitization_service.SCHEMA_VERSION,
+                "analysis_type": "sanitized_static_integration_analysis",
+                "integration_flow_count": len(sanitized_flows),
+                "integration_flows": sanitized_flows,
+            },
+            ensure_ascii=True,
+            allow_nan=False,
+            separators=(",", ":"),
+        )
+
+        combined_input = SanitizedAIInput(
+            payload_json=payload_json,
+            flow_count=len(sanitized_flows),
+            size_bytes=len(payload_json.encode("utf-8")),
+            private_alias_mapping=private_mapping,
+        )
+
+        def sum_usage(attribute: str) -> int | None:
+            values = [getattr(result.usage, attribute) for result in results]
+
+            if any(value is None for value in values):
+                return None
+
+            return sum(value for value in values if value is not None)
+
+        usage = GeminiTokenUsage(
+            input_tokens=sum_usage("input_tokens"),
+            output_tokens=sum_usage("output_tokens"),
+            total_tokens=sum_usage("total_tokens"),
+        )
+
+        logger.info(
+            "Combined AI documentation validated. Flows: %d.",
+            len(documentation.integration_flows),
+        )
+
+        return GeminiDocumentationResult(
+            documentation=documentation,
+            sanitized_input=combined_input,
             usage=usage,
             model=self.model,
         )

@@ -154,6 +154,10 @@ class Config:
 
     GEMINI_MAX_OUTPUT_TOKENS = get_int("GEMINI_MAX_OUTPUT_TOKENS", 8192)
 
+    # Maximum number of iFlows processed in one documentation request.
+    # Each iFlow is processed in its own Gemini batch.
+    GEMINI_MAX_BATCHES = get_int("GEMINI_MAX_BATCHES", 10)
+
     # --------------------------------------
     # Rate Limiting
     # --------------------------------------
@@ -202,6 +206,9 @@ class Config:
             raise ValueError(
                 "Workspace cleanup interval cannot " "exceed 3600 seconds."
             )
+        if type(cls.GEMINI_MAX_BATCHES) is not int or not 1 <= cls.GEMINI_MAX_BATCHES <= 500:
+            raise ValueError("GEMINI_MAX_BATCHES must be between 1 and 500.")
+
         if cls.GEMINI_ENABLED:
             if not cls.GEMINI_API_KEY:
                 raise ValueError("Gemini API key is required.")

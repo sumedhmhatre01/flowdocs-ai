@@ -400,7 +400,18 @@ class AISanitizationService:
     def prepare(
         self,
         flows: tuple[ParsedIntegrationFlow, ...],
+        *,
+        start_index: int = 1,
     ) -> SanitizedAIInput:
+
+        if (
+            isinstance(start_index, bool)
+            or not isinstance(start_index, int)
+            or not 1 <= start_index <= 9999
+        ):
+            raise AISanitizationError(
+                "Invalid integration flow starting index."
+            )
 
         if not isinstance(flows, tuple) or not flows:
 
@@ -414,7 +425,12 @@ class AISanitizationService:
 
         seen_ids = set()
 
-        for index, flow in enumerate(flows, start=1):
+        for index, flow in enumerate(flows, start=start_index):
+
+            if index > 9999:
+                raise AISanitizationError(
+                    "Integration flow identifier limit exceeded."
+                )
 
             if not isinstance(flow, ParsedIntegrationFlow):
 
@@ -471,6 +487,68 @@ class AISanitizationService:
             size_bytes=size_bytes,
             private_alias_mapping=private_mapping,
         )
+
+    # ======================================
+    # Prepare Integration Flow Batches
+    # ======================================
+
+    def prepare_batches(
+        self,
+        flows: tuple[ParsedIntegrationFlow, ...],
+        *,
+        max_batches: int,
+    ) -> tuple[SanitizedAIInput, ...]:
+        """
+        Prepare each integration flow separately.
+
+        Preserve globally unique aliases across batches.
+        Validate the full collection before preparing any batch.
+        """
+
+        if not isinstance(flows, tuple) or not flows:
+            raise AISanitizationError(
+                "A valid integration flow collection is required."
+            )
+
+        if (
+            isinstance(max_batches, bool)
+            or not isinstance(max_batches, int)
+            or not 1 <= max_batches <= 500
+        ):
+            raise AISanitizationError(
+                "Invalid maximum AI batch count."
+            )
+
+        if len(flows) > max_batches:
+            raise AISanitizationError(
+                "Integration flow count exceeds "
+                "the permitted AI batch limit."
+            )
+
+        seen_ids = set()
+
+        for flow in flows:
+            if not isinstance(flow, ParsedIntegrationFlow):
+                raise AISanitizationError("Invalid integration flow model.")
+
+            if flow.flow_id in seen_ids:
+                raise AISanitizationError(
+                    "Duplicate integration flow identifier."
+                )
+
+            seen_ids.add(flow.flow_id)
+
+        batches: list[SanitizedAIInput] = []
+
+        for index, flow in enumerate(flows, start=1):
+            sanitized_input = self.prepare(
+                (flow,),
+                start_index=index,
+            )
+
+            batches.append(sanitized_input)
+
+        return tuple(batches)
 
     # ======================================
     # Approved Value Classification
